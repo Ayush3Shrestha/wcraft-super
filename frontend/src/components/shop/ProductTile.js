@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Eye, ShoppingCart } from "lucide-react";
 import { useCurrency } from "../../lib/currency";
+import { Stars } from "./Stars";
 import {
   fallbackToPlaceholder,
   isCustomSilver,
@@ -54,19 +55,30 @@ export default function ProductTile({ product, onAddToCart, crimson = false, lay
         </div>
       </div>
       <div className="p-5 flex flex-col flex-1 min-w-0">
-        <p className="wc-product-meta truncate">{[product.category?.name, variantLabel(product)].filter(Boolean).join(" · ")}</p>
+        {/* Cards never show a silver piece's weight; the product page does */}
+        <p className="wc-product-meta truncate">
+          {[product.category?.name, isSilver(product) && !custom ? null : variantLabel(product)].filter(Boolean).join(" · ")}
+        </p>
         <h3 className="wc-product-title text-lg leading-snug mt-1 mb-3">
           <Link to={url} className="hover:underline">
             {product.title}
           </Link>
         </h3>
+        {product.ratingCount > 0 && (
+          <p className="wc-card-rating">
+            <Stars value={product.ratingAverage} size={12} />
+            <span>
+              {product.ratingAverage.toFixed(1)} ({product.ratingCount})
+            </span>
+          </p>
+        )}
         {detailed && product.description && <p className="wc-product-desc text-sm mb-4 line-clamp-2">{product.description}</p>}
         <div className={`mt-auto flex items-center justify-between gap-2 ${perTola ? "wc-per-tola" : ""}`}>
           <span className="wc-product-price">
             {priceLabel(product, format)}
             {perTola && (
               <span className="wc-price-suffix">
-                {custom ? "per tola (silver rate + making)" : `per tola × ${product.weightInTola} tola`}
+                {custom ? "per tola (silver rate + making)" : "per tola × weight"}
               </span>
             )}
           </span>

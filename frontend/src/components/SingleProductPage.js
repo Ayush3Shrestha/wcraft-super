@@ -53,6 +53,8 @@ import {
 import ProductTile from "./shop/ProductTile";
 import ProductGallery from "./shop/ProductGallery";
 import WeChatButton from "./shop/WeChatContact";
+import ProductReviews from "./shop/ProductReviews";
+import { Stars } from "./shop/Stars";
 import { describeChange } from "./shop/LivePriceCard";
 import { CurrencyDisclaimer, NprEquivalent } from "./shop/CurrencyNote";
 import { useCurrency } from "../lib/currency";
@@ -131,6 +133,10 @@ function productJsonLd(p) {
       material,
       brand: { "@type": "Brand", name: "Welcome Craft" },
       ...(offers ? { offers } : {}),
+      // Star rating in search results, from the shop's own published reviews
+      ...(p.ratingCount > 0
+        ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.ratingAverage, reviewCount: p.ratingCount, bestRating: 5, worstRating: 1 } }
+        : {}),
     },
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
@@ -208,6 +214,8 @@ const SingleProductPage = () => {
   const [success, setSuccess] = useState("");
   const [chatNote, setChatNote] = useState("");
   const [quantity, setQuantity] = useState(1);
+  // Latest rating from the reviews section (a new review updates it)
+  const [reviewSummary, setReviewSummary] = useState(null);
   const [spec, setSpec] = useState(EMPTY_SPEC);
   const [specErrors, setSpecErrors] = useState({});
   // Bumped to reset the custom form (and its design dropdown)
@@ -223,6 +231,7 @@ const SingleProductPage = () => {
       setLoading(true);
       setError("");
       setQuantity(1);
+      setReviewSummary(null);
       setSpec(EMPTY_SPEC);
       setSpecErrors({});
       try {
@@ -494,6 +503,24 @@ const SingleProductPage = () => {
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl leading-tight">{product.title}</h1>
+              {(() => {
+                const average = reviewSummary?.average ?? product.ratingAverage ?? 0;
+                const count = reviewSummary?.count ?? product.ratingCount ?? 0;
+                return (
+                  <a href="#reviews" className="wc-rating-link mt-2">
+                    {count > 0 ? (
+                      <>
+                        <Stars value={average} />
+                        <span>
+                          {average.toFixed(1)} · {count} review{count === 1 ? "" : "s"}
+                        </span>
+                      </>
+                    ) : (
+                      <span>No reviews yet · write the first</span>
+                    )}
+                  </a>
+                );
+              })()}
               <div className="flex flex-wrap items-center gap-2 mt-3">
                 <p className={`wc-stock ${inStock ? "wc-in-stock" : "wc-out-of-stock"}`}>
                   <span aria-hidden="true" />
@@ -744,6 +771,8 @@ const SingleProductPage = () => {
             </div>
           </div>
         </div>
+
+        <ProductReviews productId={product._id} onSummary={setReviewSummary} />
 
         {/* Related */}
         {relatedProducts.length > 0 && (

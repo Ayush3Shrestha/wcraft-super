@@ -21,6 +21,7 @@ const sitemap = require("./src/Routes/sitemapRoute");
 const customer = require("./src/Routes/customerRoute");
 const testimonial = require("./src/Routes/testimonialRoute");
 const announcement = require("./src/Routes/announcementRoute");
+const review = require("./src/Routes/reviewRoute");
 const { ensureDefaultAnnouncements } = require("./src/Controller/announcementController");
 
 // Connect to database, then refresh silver/gold prices so a restart never
@@ -56,6 +57,7 @@ app.use("/api", blog);
 app.use("/api", customer);
 app.use("/api", testimonial);
 app.use("/api", announcement);
+app.use("/api", review);
 
 // Sitemap for search engines, at /sitemap.xml and /api/sitemap.xml
 app.use(sitemap);

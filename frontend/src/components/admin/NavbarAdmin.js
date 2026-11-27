@@ -83,6 +83,7 @@ const navigationLinks = [
   { to: "/admin/orders", label: "Orders" },
   { to: "/admin/customers", label: "Customers" },
   { to: "/admin/prices", label: "Price History" },
+  { to: "/admin/reviews", label: "Reviews" },
   { to: "/admin/testimonials", label: "Testimonials" },
   { to: "/admin/announcements", label: "Announcements" },
   { to: "/admin/blogs", label: "Blog" },

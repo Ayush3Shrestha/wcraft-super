@@ -28,6 +28,7 @@ import CustomersList from './components/admin/CustomersList';
 import CustomerDetail from './components/admin/CustomerDetail';
 import TestimonialsList from './components/admin/TestimonialsList';
 import TestimonialForm from './components/admin/TestimonialForm';
+import ReviewsList from './components/admin/ReviewsList';
 import BlogForm from './components/admin/BlogForm';
 import BlogPage from './components/BlogPage';
 import BlogPostPage from './components/BlogPostPage';
@@ -103,6 +104,7 @@ function AdminRoutes() {
         <Route path="announcements" element={<AnnouncementsList />} />
         <Route path="customers" element={<CustomersList />} />
         <Route path="customers/:customerId" element={<CustomerDetail />} />
+        <Route path="reviews" element={<ReviewsList />} />
         <Route path="testimonials" element={<TestimonialsList />} />
         <Route path="testimonials/new" element={<TestimonialForm />} />
         <Route path="testimonials/:id/edit" element={<TestimonialForm key="edit" />} />

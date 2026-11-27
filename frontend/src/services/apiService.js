@@ -263,6 +263,33 @@ class ApiService {
     return this.makeRequest(`/announcements/${id}`, { method: "DELETE" });
   }
 
+  // Product review API methods
+  static async getProductReviews(productId, { page = 1, limit = 10 } = {}) {
+    return this.makeRequest(`/products/${productId}/reviews?page=${page}&limit=${limit}`);
+  }
+
+  static async createProductReview(productId, review) {
+    return this.makeRequest(`/products/${productId}/reviews`, { method: "POST", body: JSON.stringify(review) });
+  }
+
+  static async getAdminReviews(filters = {}) {
+    const params = new URLSearchParams();
+    Object.entries(filters).forEach(([k, v]) => v !== "" && v != null && params.append(k, v));
+    return this.makeRequest(`/admin/reviews?${params}`);
+  }
+
+  static async createAdminReview(review) {
+    return this.makeRequest("/admin/reviews", { method: "POST", body: JSON.stringify(review) });
+  }
+
+  static async updateAdminReview(id, changes) {
+    return this.makeRequest(`/admin/reviews/${id}`, { method: "PATCH", body: JSON.stringify(changes) });
+  }
+
+  static async deleteAdminReview(id) {
+    return this.makeRequest(`/admin/reviews/${id}`, { method: "DELETE" });
+  }
+
   // Testimonial API methods
   static async getTestimonials() {
     return this.makeRequest("/testimonials");
