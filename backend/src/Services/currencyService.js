@@ -1,6 +1,6 @@
 const axios = require("axios");
 const ExchangeRate = require("../Model/exchangeRateModel");
-const { BASE_CURRENCY, SUPPORTED_CURRENCIES, PEGGED_NPR_PER_UNIT } = require("../Config/currencies");
+const { BASE_CURRENCY, SUPPORTED_CURRENCIES, PEGGED_NPR_PER_UNIT, SAME_RATE_AS } = require("../Config/currencies");
 
 // Rates are fetched at most this often; in between they come from memory or
 // the database. Exchange rates for display don't need to be fresher.
@@ -73,6 +73,10 @@ function complete(nprPerUnit) {
     const value = nprPerUnit[code] ?? PEGGED_NPR_PER_UNIT[code];
     if (value > 0) out[code] = Math.round(value * 10000) / 10000;
   }
+  // A currency fixed 1:1 to another uses exactly its rate (BTN = INR)
+  for (const [code, anchor] of Object.entries(SAME_RATE_AS)) {
+    if (wanted.includes(code) && out[anchor] > 0) out[code] = out[anchor];
+  }
   return out;
 }
 
@@ -83,7 +87,7 @@ async function fetchAndSaveRates() {
       const result = await fetcher();
       const nprPerUnit = complete(result.nprPerUnit);
       // Use a source only if it gave us at least one non-pegged currency
-      if (!Object.keys(nprPerUnit).some((c) => !PEGGED_NPR_PER_UNIT[c] && result.nprPerUnit[c])) {
+      if (!Object.keys(nprPerUnit).some((c) => !PEGGED_NPR_PER_UNIT[c] && !SAME_RATE_AS[c] && result.nprPerUnit[c])) {
         throw new Error("no usable rates");
       }
       const doc = { base: BASE_CURRENCY, nprPerUnit, rateDate: result.rateDate, source: result.source, fetchedAt: new Date() };
@@ -98,7 +102,8 @@ async function fetchAndSaveRates() {
 }
 
 const toResponse = (doc, { stale = false } = {}) => {
-  const nprPerUnit = doc.nprPerUnit instanceof Map ? Object.fromEntries(doc.nprPerUnit) : { ...doc.nprPerUnit };
+  // Rates saved before a currency was added get it filled in here
+  const nprPerUnit = complete(doc.nprPerUnit instanceof Map ? Object.fromEntries(doc.nprPerUnit) : { ...doc.nprPerUnit });
   return {
     base: BASE_CURRENCY,
     currencies: SUPPORTED_CURRENCIES.filter((c) => c === BASE_CURRENCY || nprPerUnit[c] > 0),

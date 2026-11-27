@@ -64,6 +64,16 @@ const FLAGS = {
       <circle cx="15" cy="10" r="0.6" fill="#000080" />
     </svg>
   ),
+  // Bhutan: split diagonally, yellow above and orange below, with the white
+  // dragon along the line (simplified to a curving body at this size)
+  BTN: (
+    <svg viewBox="0 0 30 20">
+      <polygon points="0,0 30,0 0,20" fill="#ffd520" />
+      <polygon points="30,0 30,20 0,20" fill="#ff4e12" />
+      <path d="M4 16.5 C8 13 10 15 13 11.5 S18 9 20 7 S24.5 3.6 26.5 3.4" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="26.6" cy="3.4" r="1.6" fill="#fff" />
+    </svg>
+  ),
 };
 
 export default function Flag({ code, className = "" }) {
