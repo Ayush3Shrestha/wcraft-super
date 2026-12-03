@@ -36,4 +36,4 @@ frontend/yarn-debug.log*
 frontend/yarn-error.log*
 
 # WhatsApp order bot login (it can send messages as the linked number)
-backend/.whatsapp-session/
+backend/.whatsapp-session*/

@@ -4,6 +4,7 @@ const { calculatePrice, validateCustomSpecification } = require("../Services/pri
 const jwt = require("jsonwebtoken");
 const { sendWhatsAppOrderNotification } = require("../Services/messagingService");
 const { sendOrderEmails } = require("../Services/emailService");
+const { sendCustomerOrderWhatsApp } = require("../Services/customerWhatsApp");
 const { tracksStock, takeStock, returnStock, stockLeft, shortageMessage, syncOrderStock, StockError } = require("../Services/stockService");
 
 // True when the request carries a valid admin token (orders entered from the
@@ -110,6 +111,8 @@ exports.createOrder = async (req, res) => {
     if (!byAdmin || String(req.body.notifyCustomer) === "true") {
       populatedOrder.product = product; // with its category, for the email
       sendOrderEmails([populatedOrder], { notifyAdmin: !byAdmin });
+      // The same rule for the customer's WhatsApp confirmation
+      sendCustomerOrderWhatsApp([populatedOrder], { products: [product] });
     }
   } catch (error) {
     console.error("Order creation error:", error);

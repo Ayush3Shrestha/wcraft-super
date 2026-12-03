@@ -35,7 +35,7 @@ const blogSchema = new mongoose.Schema(
     author: {
       kind: { type: String, enum: AUTHOR_KINDS, default: "admin" },
       id: { type: mongoose.Schema.Types.ObjectId },
-      name: { type: String, trim: true, default: "Welcome Craft" },
+      name: { type: String, trim: true, default: "Welcome Craft Center" },
     },
 
     status: { type: String, enum: BLOG_STATUSES, default: "draft", index: true },

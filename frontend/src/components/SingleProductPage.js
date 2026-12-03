@@ -131,7 +131,7 @@ function productJsonLd(p) {
       sku: p._id,
       category: p.category?.name,
       material,
-      brand: { "@type": "Brand", name: "Welcome Craft" },
+      brand: { "@type": "Brand", name: "Welcome Craft Center" },
       ...(offers ? { offers } : {}),
       // Star rating in search results, from the shop's own published reviews
       ...(p.ratingCount > 0
@@ -497,7 +497,7 @@ const SingleProductPage = () => {
           <div className="space-y-6">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="wc-eyebrow">{product.category?.name || "Welcome Craft"}</span>
+                <span className="wc-eyebrow">{product.category?.name || "Welcome Craft Center"}</span>
                 <span className="wc-pd-pill">
                   <BadgeCheck size={12} /> Handcrafted in Patan
                 </span>
@@ -755,7 +755,7 @@ const SingleProductPage = () => {
             {/* Guarantee */}
             <div className="wc-panel">
               <h2 className="wc-panel-title mb-3">
-                <ShieldCheck size={14} /> Buying from Welcome Craft
+                <ShieldCheck size={14} /> Buying from Welcome Craft Center
               </h2>
               <ul className="wc-guarantee space-y-2">
                 <li>

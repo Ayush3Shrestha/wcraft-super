@@ -115,6 +115,18 @@
   line-height: 1.1;
   color: var(--wc-maroon);
 }
+/* "Welcome Craft Center" is long: smaller on phones so the cart and menu buttons fit */
+@media (max-width: 480px) {
+  .wc-brand-name {
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-width: 360px) {
+  .wc-brand-name {
+    font-size: 0.78rem;
+  }
+}
 .wc-brand-tag {
   font-size: 0.6rem;
   font-weight: 700;

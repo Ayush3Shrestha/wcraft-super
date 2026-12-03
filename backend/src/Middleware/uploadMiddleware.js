@@ -95,4 +95,6 @@ module.exports = {
   categoryImage: handle(uploaderFor("categories", 1).single("image"), ONE_IMAGE_ONLY),
   blogImages: handle(uploaderFor("blogs", MAX_BLOG_UPLOADS).array("images", MAX_BLOG_UPLOADS), `You can upload at most ${MAX_BLOG_UPLOADS} new images per save`),
   testimonialImage: handle(uploaderFor("testimonials", 1).single("image"), ONE_IMAGE_ONLY),
+  // Photos for the home and about pages, chosen in the admin panel
+  siteImage: handle(uploaderFor("site", 1).single("image"), ONE_IMAGE_ONLY),
 };

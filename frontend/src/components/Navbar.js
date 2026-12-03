@@ -23,7 +23,7 @@ function Brand({ compact = false }) {
         <img src={logo} alt="" className="w-full h-full object-cover" />
       </span>
       <span className="flex flex-col">
-        <span className="wc-brand-name whitespace-nowrap">Welcome Craft</span>
+        <span className="wc-brand-name whitespace-nowrap">Welcome Craft Center</span>
         {!compact && <span className="wc-brand-tag mt-1 hidden sm:block whitespace-nowrap">Buddhist Handicrafts · Patan</span>}
       </span>
     </Link>

@@ -1,35 +1,46 @@
 import React from "react";
 import { useSeo } from "../lib/seo";
 import { Link } from "react-router-dom";
-import { Users, Award, Heart, Sparkles, MapPin, Clock, MessageCircle, Package, Shield, Phone, ArrowRight, Navigation } from "lucide-react";
+import { MapPin, Clock, MessageCircle, Package, Shield, Phone, ArrowRight, Navigation, History, Gem, Hammer, Coins, Globe, Quote } from "lucide-react";
 import { SHOP, whatsappLink } from "../lib/shopInfo";
+import { useSiteImages } from "../lib/siteImages";
 import "../styles/home.css";
 import "../styles/info.css";
 
-const HERO_IMAGE = `${process.env.PUBLIC_URL}/images/image.png`;
 
-const VALUES = [
+// Quick facts beside the story
+const FACTS = [
+  { value: "Three", label: "Generations of craftsmanship" },
+  { value: "Handmade", label: "Statues & Silver Choecha" },
+  { value: "Worldwide", label: "Manufacturing & export" },
+];
+
+// What makes our pieces good value
+const PROMISE = [
   {
-    Icon: Heart,
-    title: "Spiritual Devotion",
-    text: "Every piece is crafted with meditation and reverence, infusing spiritual energy into each creation.",
+    Icon: History,
+    title: "Three Generations",
+    text: "A proud legacy of experience, handed down and refined through three generations of our family.",
   },
   {
-    Icon: Award,
-    title: "Authentic Craftsmanship",
-    text: "Traditional techniques preserved through generations of master artisans and their disciples.",
+    Icon: Gem,
+    title: "Premium Materials",
+    text: "Only premium-quality materials go into every statue and Silver Choecha we make.",
   },
   {
-    Icon: Sparkles,
-    title: "Modern Transparency",
-    text: "Live precious metal pricing and open communication ensure fair and honest transactions.",
+    Icon: Hammer,
+    title: "Skilled Handmade Artistry",
+    text: "Each piece is crafted by hand with dedication, precision and passion.",
   },
   {
-    Icon: Users,
-    title: "Personal Service",
-    text: "Direct communication and personalized attention for every customer's spiritual journey.",
+    Icon: Coins,
+    title: "Competitive Pricing",
+    text: "Exceptional craftsmanship at a reasonable price, so every piece offers outstanding value.",
   },
 ];
+
+// Some of the countries our pieces go to
+const COUNTRIES = ["Bhutan", "Australia", "USA", "Canada"];
 
 const PROCESS = [
   {
@@ -49,22 +60,25 @@ const PROCESS = [
 // What the shop actually sells, matching the product categories
 const COLLECTIONS = [
   {
-    eyebrow: "Stock & made to order",
-    title: "Silver",
-    text: "Statues and ornaments ready in stock, or made to your chosen weight, size and design. Priced per tola on the day's silver rate plus a making charge.",
-    link: "/products?categoryName=Silver",
+    eyebrow: "Customized · Fine craftsmanship",
+    title: "Silver & Choecha",
+    text: "Authentic Silver Choecha and silver pieces, customized to your weight, size and design. Experienced hands, fine craftsmanship and exquisite designs.",
+    link: "/products?categoryName=Silver%20Crafts",
+    cta: "Shop silver",
   },
   {
-    eyebrow: "Oxidized to full gold",
-    title: "Gold finishes",
-    text: "Oxidized, color, half gold and full gold statues. Full gold pieces are electroplated or fire gold plated.",
-    link: "/products?categoryName=Gold",
-  },
-  {
-    eyebrow: "Cast by hand",
-    title: "Copper & Bronze",
-    text: "Traditional sculptures and statues of the Buddha, bodhisattvas and deities, cast and finished by hand.",
+    eyebrow: "Any size · Custom made",
+    title: "Statues",
+    text: "Every category of statue, from the Buddha and bodhisattvas to deities and protectors, in any size, in silver, gold finishes, copper and bronze, or custom made to your request.",
     link: "/products",
+    cta: "Shop statues",
+  },
+  {
+    eyebrow: "Handcrafted",
+    title: "Jewellery & Ornaments",
+    text: "Handcrafted jewellery and ornaments, made with the same care and traditional skill as our statues.",
+    link: "/contact",
+    cta: "Ask about jewellery",
   },
 ];
 
@@ -102,33 +116,36 @@ const SectionHeading = ({ eyebrow, title, accent, text, center = true }) => (
   </div>
 );
 
+// One collage photo; empty until the page knows which photo the admin chose
+const Photo = ({ image, className }) => (
+  <div className={`wc-photo ${className}`}>{image.src && <img src={image.src} alt={image.alt} />}</div>
+);
+
 const AboutUsPage = () => {
+  const photo = useSiteImages();
+  const heroBackground = photo("about-hero-background").src;
   useSeo({
-    title: "About Us: Artisans of Patan",
+    title: "About Us: Three Generations of Craftsmanship",
     description:
-      "Welcome Craft is a family of artisans in Patan, Lalitpur, making Buddhist statues and ornaments by hand with traditional techniques passed down through generations.",
+      "Welcome Craft Center has three generations of experience making high-quality handmade statues and authentic Silver Choecha in Patan, Nepal, and exports them to customers worldwide.",
     path: "/about",
   });
-  const chatUrl = whatsappLink("Hello! I'd like to know more about Welcome Craft and your Buddhist handicrafts.");
+  const chatUrl = whatsappLink("Hello! I'd like to know more about Welcome Craft Center and your Buddhist handicrafts.");
 
   return (
     <div className="wc-page wc-light-page min-h-screen">
       {/* Hero */}
-      <section className="wc-hero wc-info-hero px-4 sm:px-6 py-16 lg:py-24" style={{ backgroundImage: `url(${HERO_IMAGE})` }}>
+      {/* Same size as the Contact page banner */}
+      <section className="wc-hero wc-info-hero px-4 sm:px-6 py-16 lg:py-20" style={heroBackground ? { backgroundImage: `url(${heroBackground})` } : undefined}>
         <div className="container mx-auto max-w-3xl">
-          <div className="wc-om" aria-hidden="true">
-            🕉
-          </div>
           <span className="wc-eyebrow" style={{ color: "var(--wc-gold)" }}>
-            Our story · Patan, Lalitpur
+            Welcome Craft Center · Patan, Lalitpur
           </span>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-tight mt-3 mb-6">
-            About <span className="wc-accent">Welcome Craft</span>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-tight mt-3 mb-5">
+            About <span className="wc-accent">Us</span>
           </h1>
-          <p className="text-base sm:text-lg leading-relaxed">
-            Preserving the sacred art of Buddhist handicrafts through authentic craftsmanship, spiritual devotion, and modern
-            transparency in precious metal pricing.
-          </p>
+          {/* Slightly wider than the column, so it stays on one line like the Contact banner's */}
+          <p className="text-base sm:text-lg lg:-mx-16">Where generations of traditional craftsmanship meet exceptional quality and timeless artistry.</p>
         </div>
       </section>
 
@@ -139,37 +156,63 @@ const AboutUsPage = () => {
             <SectionHeading eyebrow="Who we are" title="Our" accent="Story" center={false} />
             <div className="space-y-5 text-base sm:text-lg leading-relaxed -mt-4" style={muted}>
               <p>
-                Welcome Craft was born from a deep reverence for Buddhist traditions and the ancient art of metalworking. Founded by
-                master craftsmen who have dedicated their lives to preserving the sacred techniques passed down through
-                generations.
+                Welcome to Welcome Craft Center, where generations of traditional craftsmanship meet exceptional quality and timeless
+                artistry.
               </p>
               <p>
-                Our workshop is in Patan, the historic city of artisans, where skilled craftsmen have been creating spiritual
-                artifacts for centuries. Each piece we craft carries the essence of meditation, devotion, and the timeless wisdom of
-                Buddhist philosophy.
+                With a proud legacy of three generations of experience, we specialize in manufacturing high-quality handmade statues and
+                authentic Silver Choecha, crafted with dedication, precision, and passion.
               </p>
               <p>
-                Today, we combine traditional craftsmanship with modern transparency, offering live silver pricing and direct
-                communication with our customers. We believe that spiritual art should be accessible, authentic, and fairly priced.
+                Every piece reflects our commitment to preserving traditional artistry while maintaining the highest standards of
+                quality.
               </p>
             </div>
+            <dl className="wc-about-facts">
+              {FACTS.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-4">
-              <div className="wc-photo h-56">
-                <img src="/images/guru.jpg" alt="Gold finished statue of Guru Rinpoche" />
-              </div>
-              <div className="wc-photo h-40">
-                <img src="/images/bajra.jpg" alt="Hand-finished deity statue" />
-              </div>
+              <Photo image={photo("about-story-1")} className="h-56" />
+              <Photo image={photo("about-story-2")} className="h-40" />
             </div>
             <div className="mt-8">
-              <div className="wc-photo h-72">
-                <img src="/images/Buddha1.jpg" alt="Seated Buddha statue" />
-              </div>
+              <Photo image={photo("about-story-3")} className="h-72" />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Export */}
+      <section className="wc-dark wc-on-dark px-4 sm:px-6 py-16 lg:py-20">
+        <div className="container mx-auto grid lg:grid-cols-5 gap-10 items-center">
+          <div className="lg:col-span-3">
+            <span className="wc-eyebrow">Manufacturing &amp; export</span>
+            <h2 className="text-3xl sm:text-4xl mt-2 mb-4">
+              Crafted in Patan, <span className="wc-accent">Delivered Worldwide</span>
+            </h2>
+            <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--wc-on-dark-muted)" }}>
+              As an established manufacturing and export company, we proudly deliver our handcrafted products to customers across the
+              globe, including Bhutan, Australia, the USA, Canada, and many other countries.
+            </p>
+          </div>
+          <ul className="lg:col-span-2 flex flex-wrap gap-3 lg:justify-end" aria-label="Some of the countries we deliver to">
+            {COUNTRIES.map((c) => (
+              <li key={c} className="wc-country-chip">
+                <MapPin size={14} aria-hidden="true" /> {c}
+              </li>
+            ))}
+            <li className="wc-country-chip wc-more">
+              <Globe size={14} aria-hidden="true" /> And many more
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -180,18 +223,19 @@ const AboutUsPage = () => {
             eyebrow="The collection"
             title="What We"
             accent="Make"
-            text="Buddhist sculptures, statues and ornaments in silver, gold finishes, copper and bronze"
+            text="Silver Choecha, statues of every kind and handcrafted jewellery, in silver, gold finishes, copper and bronze"
           />
           <div className="grid md:grid-cols-3 gap-6">
             {COLLECTIONS.map((c) => (
-              <Link key={c.title} to={c.link} className="wc-info-card wc-paper group">
+              <Link key={c.title} to={c.link} className="wc-info-card wc-paper group flex flex-col">
                 <span className="wc-count">{c.eyebrow}</span>
                 <h3 className="text-2xl mt-2 mb-3">{c.title}</h3>
                 <p className="text-sm leading-relaxed mb-4" style={muted}>
                   {c.text}
                 </p>
-                <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-widest" style={{ color: "var(--wc-maroon)" }}>
-                  Shop {c.title.toLowerCase()} <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                {/* At the bottom of every card, so the three line up */}
+                <span className="mt-auto inline-flex items-center gap-1 text-xs font-bold uppercase tracking-widest" style={{ color: "var(--wc-maroon)" }}>
+                  {c.cta} <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
             ))}
@@ -203,13 +247,13 @@ const AboutUsPage = () => {
       <section className="px-4 sm:px-6 py-16 lg:py-20">
         <div className="container mx-auto">
           <SectionHeading
-            eyebrow="What guides us"
-            title="Our"
-            accent="Values"
-            text="The principles that guide our craft and our commitment to preserving Buddhist heritage"
+            eyebrow="Our promise"
+            title="Exceptional Craftsmanship,"
+            accent="Reasonable Price"
+            text="We believe exceptional craftsmanship should come at a reasonable price. That is why we combine premium-quality materials, skilled handmade artistry and competitive pricing to bring you products that truly offer outstanding value."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {VALUES.map(({ Icon, title, text }) => (
+            {PROMISE.map(({ Icon, title, text }) => (
               <div key={title} className="wc-info-card text-center">
                 <div className="wc-icon-circle mx-auto mb-4">
                   <Icon size={22} />
@@ -253,7 +297,7 @@ const AboutUsPage = () => {
       {/* Why us */}
       <section className="px-4 sm:px-6 py-16 lg:py-20">
         <div className="container mx-auto">
-          <SectionHeading eyebrow="Buying from us" title="Why Choose" accent="Welcome Craft" />
+          <SectionHeading eyebrow="Buying from us" title="Why Choose" accent="Welcome Craft Center" />
           <div className="grid md:grid-cols-3 gap-6">
             {WHY.map(({ Icon, title, text }) => (
               <div key={title} className="wc-info-card text-center">
@@ -268,6 +312,18 @@ const AboutUsPage = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Closing words */}
+      <section className="px-4 sm:px-6 pb-16 lg:pb-20">
+        <figure className="wc-about-quote container mx-auto">
+          <Quote size={28} aria-hidden="true" className="wc-about-quote-mark" />
+          <blockquote>
+            Whether you are looking for beautifully handcrafted statues or exquisite Silver Choecha, you will discover{" "}
+            <span className="wc-accent">quality, authenticity, and trust</span> in every creation.
+          </blockquote>
+          <figcaption>Welcome Craft Center · Patan, Lalitpur</figcaption>
+        </figure>
       </section>
 
       {/* Visit / contact */}

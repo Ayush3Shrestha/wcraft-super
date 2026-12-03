@@ -84,14 +84,14 @@ const AdminLogin = () => {
           <div className="card-body p-8">
             {/* Header */}
             <div className="text-center mb-8">
-              <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
-                <Shield size={32} className="text-white" />
+              <div className="wc-admin-icon mx-auto mb-4" style={{ width: "4rem", height: "4rem" }}>
+                <Shield size={30} />
               </div>
               <h1 className="text-2xl font-display font-bold" style={{ color: 'var(--dark-gray)' }}>
                 Admin Login
               </h1>
               <p className="text-sm mt-2" style={{ color: 'var(--stone-gray)' }}>
-                Welcome Craft Admin Panel
+                Welcome Craft Center Admin Panel
               </p>
             </div>
 
@@ -174,7 +174,7 @@ const AdminLogin = () => {
             {/* Footer */}
             <div className="text-center mt-8 pt-6 border-t border-gray-200">
               <p className="text-xs" style={{ color: 'var(--stone-gray)' }}>
-                Secure admin access for Welcome Craft
+                Secure admin access for Welcome Craft Center
               </p>
             </div>
           </div>

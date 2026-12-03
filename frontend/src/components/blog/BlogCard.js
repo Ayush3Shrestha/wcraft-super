@@ -19,7 +19,7 @@ const initials = (name = "") =>
     .join("") || "W";
 
 export function AuthorLine({ post, large = false }) {
-  const name = post.author?.name || "Welcome Craft";
+  const name = post.author?.name || "Welcome Craft Center";
   return (
     <div className={`wc-blog-author ${large ? "wc-large" : ""}`}>
       <span className="wc-blog-avatar" aria-hidden="true">

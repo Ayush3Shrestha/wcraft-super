@@ -44,6 +44,13 @@ const orderSchema = new mongoose.Schema({
   stockTracked: { type: Boolean, default: false },
   stockReserved: { type: Number, default: 0, min: 0 },
 
+  // How the WhatsApp order confirmation to the customer went: "sent",
+  // "no WhatsApp on this number", "waiting for the bot", "skipped: ..." or "failed: ..."
+  whatsappStatus: {
+    customer: String,
+    at: Date
+  },
+
   // Whether the order emails went out: "sent", "skipped: ..." or "failed: ..."
   emailStatus: {
     admin: String,

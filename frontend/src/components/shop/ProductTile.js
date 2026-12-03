@@ -54,7 +54,7 @@ export default function ProductTile({ product, onAddToCart, crimson = false, lay
           </button>
         </div>
       </div>
-      <div className="p-5 flex flex-col flex-1 min-w-0">
+      <div className="wc-product-body p-5 flex flex-col flex-1 min-w-0">
         {/* Cards never show a silver piece's weight; the product page does */}
         <p className="wc-product-meta truncate">
           {[product.category?.name, isSilver(product) && !custom ? null : variantLabel(product)].filter(Boolean).join(" · ")}
@@ -78,7 +78,9 @@ export default function ProductTile({ product, onAddToCart, crimson = false, lay
             {priceLabel(product, format)}
             {perTola && (
               <span className="wc-price-suffix">
-                {custom ? "per tola (silver rate + making)" : "per tola × weight"}
+                {custom
+                  ? "per tola (silver rate + making)"
+                  : "(Silver Rate + Making Charge)\nper tola × weight"}
               </span>
             )}
           </span>

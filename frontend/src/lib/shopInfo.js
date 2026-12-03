@@ -15,7 +15,7 @@ const wechatDisplay = /^\+?977\d{10}$/.test(wechatId) ? `+977 ${digits(wechatId)
 const wechatQr = env("REACT_APP_WECHAT_QR");
 
 export const SHOP = {
-  name: "Welcome Craft",
+  name: "Welcome Craft Center",
   addressLines: ["Mahabuddha Temple Road", "Patan Sundhara", "Lalitpur, Nepal"],
   hours: env("REACT_APP_SHOP_HOURS", "Sunday – Friday, 10 AM – 7 PM"),
   phone,

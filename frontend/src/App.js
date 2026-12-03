@@ -29,6 +29,9 @@ import CustomerDetail from './components/admin/CustomerDetail';
 import TestimonialsList from './components/admin/TestimonialsList';
 import TestimonialForm from './components/admin/TestimonialForm';
 import ReviewsList from './components/admin/ReviewsList';
+import SiteImagesPage from './components/admin/SiteImagesPage';
+import WhatsAppBotPage from './components/admin/WhatsAppBotPage';
+import ChangePasswordPage from './components/admin/ChangePasswordPage';
 import BlogForm from './components/admin/BlogForm';
 import BlogPage from './components/BlogPage';
 import BlogPostPage from './components/BlogPostPage';
@@ -36,6 +39,7 @@ import LegalPage from './components/LegalPage';
 import NotFoundPage from './components/NotFoundPage';
 import { PRIVACY, TERMS, REFUND } from './content/legal';
 import { useSeo } from './lib/seo';
+import './styles/admin.css';
 
 function AppWrapper() {
   const location = useLocation();
@@ -85,6 +89,12 @@ function AppWrapper() {
 // The admin panel is kept out of search results
 function AdminRoutes() {
   useSeo({ title: 'Admin', noindex: true });
+  // Admin pages use the shop's palette (styles/admin.css); on <body> so menus
+  // and dialogs that open outside the page get it too
+  useEffect(() => {
+    document.body.classList.add('wc-admin');
+    return () => document.body.classList.remove('wc-admin');
+  }, []);
   return (
     <Routes>
       <Route path="/admin/login" element={<AdminLogin />} />
@@ -105,6 +115,9 @@ function AdminRoutes() {
         <Route path="customers" element={<CustomersList />} />
         <Route path="customers/:customerId" element={<CustomerDetail />} />
         <Route path="reviews" element={<ReviewsList />} />
+        <Route path="page-photos" element={<SiteImagesPage />} />
+        <Route path="whatsapp" element={<WhatsAppBotPage />} />
+        <Route path="password" element={<ChangePasswordPage />} />
         <Route path="testimonials" element={<TestimonialsList />} />
         <Route path="testimonials/new" element={<TestimonialForm />} />
         <Route path="testimonials/:id/edit" element={<TestimonialForm key="edit" />} />

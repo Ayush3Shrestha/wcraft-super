@@ -42,7 +42,7 @@ export default function Footer() {
   }, []);
 
   const social = SOCIAL_ICONS.filter(({ key }) => SHOP.social[key]);
-  const chat = whatsappLink("Hello Welcome Craft!");
+  const chat = whatsappLink("Hello Welcome Craft Center!");
 
   return (
     <footer className="wc-footer">
@@ -55,7 +55,7 @@ export default function Footer() {
                 <img src={logo} alt="" className="w-full h-full object-cover" />
               </span>
               <span className="wc-brand-name" style={{ fontSize: "1.3rem" }}>
-                Welcome Craft
+                Welcome Craft Center
               </span>
             </Link>
             <p className="text-sm leading-relaxed max-w-md">
@@ -148,7 +148,7 @@ export default function Footer() {
             <h2>Find us</h2>
             <div className="wc-footer-map h-64 lg:h-72">
               <iframe
-                title="Map to Welcome Craft"
+                title="Map to Welcome Craft Center"
                 src={SHOP.mapsEmbedUrl}
                 width="100%"
                 height="100%"

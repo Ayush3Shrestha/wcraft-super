@@ -164,7 +164,7 @@ export default function WeChatButton({ message = "", className = "wc-btn wc-btn-
             <div className="wc-wechat-body">
               {qrCaption && (
                 <figure className="wc-wechat-qr">
-                  <img src={qr} alt="Welcome Craft WeChat QR code" />
+                  <img src={qr} alt="Welcome Craft Center WeChat QR code" />
                   <figcaption>{qrCaption}</figcaption>
                 </figure>
               )}

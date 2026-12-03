@@ -10,6 +10,7 @@ const {
 const { generateCustomerOrderUrl } = require("../Services/messagingService");
 const { emailEnabled, sendOrderEmails } = require("../Services/emailService");
 const { sendWhatsAppAlert } = require("../Services/whatsappBot");
+const { sendCustomerOrderWhatsApp } = require("../Services/customerWhatsApp");
 const { tracksStock, reserveAll, releaseAll, shortageMessage, StockError } = require("../Services/stockService");
 
 // How many of a product are left to order (Infinity for made-to-order pieces)
@@ -526,7 +527,7 @@ generateCheckoutUrl = async (req, res) => {
       throw err;
     }
 
-    let message = `🛒 *NEW ORDER FROM WELCOME-CRAFT* 🛒\n\n`;
+    let message = `🛒 *NEW ORDER FROM WELCOME CRAFT CENTER* 🛒\n\n`;
     message += `👤 *Customer Details:*\n`;
     message += `Name: ${cart.customerName}\n`;
     message += `Phone: ${cart.customerPhone}\n`;
@@ -607,6 +608,8 @@ generateCheckoutUrl = async (req, res) => {
     // never hold up or fail the order. Errors are logged, not thrown.
     sendOrderEmails(orders, { products: orderedProducts });
     sendWhatsAppAlert(message);
+    // And the customer's own confirmation on WhatsApp, if their number has it
+    sendCustomerOrderWhatsApp(orders, { products: orderedProducts });
   } catch (error) {
     console.error("Checkout error:", error);
     res

@@ -6,7 +6,7 @@ import { imageUrl } from "./productDisplay";
 // engines. The site is a single-page app, so each page sets its own <head>
 // tags with useSeo() when it renders.
 
-export const SITE_NAME = "Welcome Craft";
+export const SITE_NAME = "Welcome Craft Center";
 
 // The public address of the shop, e.g. https://welcomecraft.com.np
 // (REACT_APP_SITE_URL), used for canonical links and social cards
@@ -78,7 +78,7 @@ function setJsonLd(data) {
 
 /**
  * Set the page's <head> tags.
- *   title        page title; " · Welcome Craft" is added
+ *   title        page title; " · Welcome Craft Center" is added
  *   description  meta / social description
  *   path         canonical path (defaults to the current path, no query)
  *   image        social card image (site path, /uploads path or full URL)

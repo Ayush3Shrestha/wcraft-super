@@ -33,7 +33,7 @@ const contactSection = {
 export const PRIVACY = {
   path: "/privacy-policy",
   title: "Privacy Policy",
-  description: "How Welcome Craft collects, uses and protects the details you share when you browse the shop and place an order.",
+  description: "How Welcome Craft Center collects, uses and protects the details you share when you browse the shop and place an order.",
   intro: `${SHOP.name} ("we", "us") is a handicraft shop in Patan, Lalitpur. This policy explains what information we collect when you use this website, why we collect it and the choices you have. We only collect what we need to answer your questions and fulfil your orders.`,
   sections: [
     {
@@ -78,7 +78,7 @@ export const PRIVACY = {
           list: [
             "delivery or courier partners receive your name, phone number and address to deliver your order;",
             "our email provider sends order confirmations on our behalf;",
-            "WhatsApp carries new orders (including your name, phone number and address) to our own WhatsApp, so we can respond quickly;",
+            "WhatsApp carries new orders (including your name, phone number and address) to our own WhatsApp, so we can respond quickly, and, if your phone number uses WhatsApp, carries your order confirmation to you;",
             "if you message us on WhatsApp or another chat app, that service handles the conversation under its own privacy policy;",
             "authorities, if the law requires it.",
           ],
@@ -131,7 +131,7 @@ export const PRIVACY = {
 export const TERMS = {
   path: "/terms",
   title: "Terms of Service",
-  description: "The terms for browsing Welcome Craft and ordering handcrafted statues and ornaments, including pricing, custom orders and delivery.",
+  description: "The terms for browsing Welcome Craft Center and ordering handcrafted statues and ornaments, including pricing, custom orders and delivery.",
   intro: `These terms apply when you use this website and order from ${SHOP.name}. By placing an order you agree to them, so please read them along with our Privacy Policy and Refund Policy.`,
   sections: [
     {
@@ -227,7 +227,7 @@ export const TERMS = {
 export const REFUND = {
   path: "/refund-policy",
   title: "Refund Policy",
-  description: `Cancellations, returns and refunds at Welcome Craft: ${POLICY.returnDays}-day returns on ready-made pieces, damage in transit, and custom orders.`,
+  description: `Cancellations, returns and refunds at Welcome Craft Center: ${POLICY.returnDays}-day returns on ready-made pieces, damage in transit, and custom orders.`,
   intro:
     "We want you to love your piece. Because every order is confirmed with you in person before you pay, most questions are settled before anything is made or sent. If something still isn't right, here is how we handle it.",
   sections: [

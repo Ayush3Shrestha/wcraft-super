@@ -1,5 +1,5 @@
 import { Link, NavLink, useNavigate } from "react-router-dom"
-import { User, Menu, LogOut } from "lucide-react"
+import { User, Menu, LogOut, KeyRound } from "lucide-react"
 import { Button } from "../ui/button"
 import {
   NavigationMenu,
@@ -20,15 +20,21 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu"
 import { clearAdminSession, getAdminUser } from "../../services/adminAuth"
+import logo from "../../logo.jpg"
 
 // Logo Component
 function Logo() {
   return (
     <div className="flex items-center space-x-2">
-      <div className="h-8 w-8 rounded-lg bg-gradient-to-r from-orange-400 to-yellow-600 flex items-center justify-center">
-        <span className="text-white font-bold text-sm">W</span>
-      </div>
-      <span className="font-bold text-lg font-body text-gray-900">WelcomeCraft</span>
+      <span className="h-9 w-9 overflow-hidden rounded-full ring-1 ring-black/10">
+        <img src={logo} alt="" className="h-full w-full object-cover" />
+      </span>
+      <span className="flex flex-col leading-tight">
+        <span className="wc-brand-name" style={{ fontSize: "0.95rem" }}>
+          Welcome Craft Center
+        </span>
+        <span className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-gray-500">Admin panel</span>
+      </span>
     </div>
   )
 }
@@ -48,9 +54,9 @@ function UserMenu() {
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className="h-9 w-9 rounded-full p-0 bg-gradient-to-r from-blue-400 to-purple-600 flex items-center justify-center"
+          className="h-9 w-9 rounded-full p-0 bg-primary hover:bg-primary/90 flex items-center justify-center"
         >
-          <User className="h-4 w-4 text-white" />
+          <User className="h-4 w-4 text-primary-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56 shadow-lg rounded-xl">
@@ -61,6 +67,10 @@ function UserMenu() {
           </div>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={() => navigate("/admin/password")}>
+          <KeyRound className="mr-2 h-4 w-4" />
+          Change password
+        </DropdownMenuItem>
         <DropdownMenuItem onSelect={() => navigate("/")}>
           View website
         </DropdownMenuItem>
@@ -86,6 +96,8 @@ const navigationLinks = [
   { to: "/admin/reviews", label: "Reviews" },
   { to: "/admin/testimonials", label: "Testimonials" },
   { to: "/admin/announcements", label: "Announcements" },
+  { to: "/admin/page-photos", label: "Page Photos" },
+  { to: "/admin/whatsapp", label: "WhatsApp Bot" },
   { to: "/admin/blogs", label: "Blog" },
 ]
 
@@ -94,7 +106,7 @@ const linkClass = (base, active, inactive) => ({ isActive }) =>
 
 export default function NavbarAdmin() {
   return (
-    <header className="border-b px-4 md:px-6 bg-gradient-to-r from-white via-blue-100 to-white">
+    <header className="wc-admin-header px-4 md:px-6">
       <div className="flex h-16 items-center justify-between gap-4">
         {/* Left side */}
         <div className="flex flex-1 items-center gap-2">
@@ -118,7 +130,7 @@ export default function NavbarAdmin() {
                           to={link.to}
                           className={linkClass(
                             "block py-2 px-3 rounded-md w-full text-left hover:bg-gray-100",
-                            "bg-orange-50 text-orange-600 font-medium",
+                            "bg-primary text-primary-foreground font-medium",
                             "text-gray-700"
                           )}
                         >
@@ -155,7 +167,7 @@ export default function NavbarAdmin() {
                     to={link.to}
                     className={linkClass(
                       "px-3 py-2 rounded-md text-sm font-medium transition-colors",
-                      "bg-orange-100 text-orange-700",
+                      "bg-primary text-primary-foreground",
                       "text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                     )}
                   >

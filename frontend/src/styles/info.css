@@ -13,19 +13,6 @@
 .wc-info-hero p {
   color: var(--wc-on-dark-muted);
 }
-.wc-om {
-  width: 4.5rem;
-  height: 4.5rem;
-  margin: 0 auto 1.5rem;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(229, 193, 88, 0.5);
-  background-color: rgba(67, 10, 18, 0.65);
-  color: var(--wc-marigold);
-  font-size: 1.9rem;
-}
 
 /* Round icon badge used by value, reason and contact cards */
 .wc-icon-circle {
@@ -55,6 +42,10 @@
 a.wc-info-card {
   display: block;
 }
+/* Linked cards laid out as a column (link pinned to the bottom) */
+a.wc-info-card.flex {
+  display: flex;
+}
 a.wc-info-card:hover {
   transform: translateY(-3px);
   border-color: rgba(67, 10, 18, 0.15);
@@ -67,6 +58,36 @@ a.wc-info-card:hover {
 }
 .wc-info-card.wc-paper {
   background-color: #fffdf9;
+}
+
+/* Call / WhatsApp / WeChat rows in one contact card */
+.wc-contact-rows {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.15rem;
+}
+.wc-contact-rows > div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.wc-contact-rows dt {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wc-ink-muted);
+}
+.wc-contact-rows dd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.wc-contact-note {
+  font-size: 0.78rem;
+  color: var(--wc-ink-muted);
 }
 
 /* Links inside contact cards */
@@ -141,4 +162,112 @@ a.wc-info-card:hover {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+/* ---------- About page: story facts, export chips, closing quote ---------- */
+.wc-about-lead {
+  font-family: var(--wc-font-serif);
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--wc-ink);
+}
+.wc-about-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--wc-line);
+}
+.wc-about-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+}
+.wc-about-facts dd {
+  font-family: var(--wc-font-serif);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: var(--wc-maroon);
+}
+.wc-about-facts dt {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wc-ink-muted);
+}
+/* Phones: one fact per row, value then label */
+@media (max-width: 560px) {
+  /* Three equal tiles in a row: value centred over its label */
+  .wc-about-facts {
+    gap: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--wc-line);
+  }
+  .wc-about-facts > div {
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+    gap: 0.35rem;
+    padding: 0 0.4rem;
+  }
+  .wc-about-facts > div + div {
+    border-left: 1px solid var(--wc-line);
+  }
+  .wc-about-facts dd {
+    font-size: 1.15rem;
+  }
+  .wc-about-facts dt {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+  }
+}
+
+.wc-country-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(229, 193, 88, 0.45);
+  background-color: rgba(67, 10, 18, 0.55);
+  color: var(--wc-on-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.wc-country-chip svg {
+  color: var(--wc-marigold);
+}
+.wc-country-chip.wc-more {
+  border-style: dashed;
+  color: var(--wc-on-dark-muted);
+}
+
+.wc-about-quote {
+  max-width: 56rem;
+  padding: 2.5rem 1.5rem;
+  border-radius: 10px;
+  text-align: center;
+  background-color: var(--wc-cream-light);
+  border: 1px solid var(--wc-line);
+}
+.wc-about-quote-mark {
+  margin: 0 auto 1rem;
+  color: var(--wc-gold-deep);
+}
+.wc-about-quote blockquote {
+  font-family: var(--wc-font-serif);
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+  line-height: 1.45;
+  color: var(--wc-ink);
+}
+.wc-about-quote figcaption {
+  margin-top: 1.25rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wc-ink-muted);
 }

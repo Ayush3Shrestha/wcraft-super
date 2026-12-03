@@ -263,6 +263,41 @@ class ApiService {
     return this.makeRequest(`/announcements/${id}`, { method: "DELETE" });
   }
 
+  // Admin account
+  static async changeAdminPassword(currentPassword, newPassword) {
+    return this.makeRequest("/admin/password", { method: "PUT", body: JSON.stringify({ currentPassword, newPassword }) });
+  }
+
+  // WhatsApp order bot (admin)
+  static async getWhatsAppStatus() {
+    return this.makeRequest("/admin/whatsapp");
+  }
+
+  static async reconnectWhatsApp() {
+    return this.makeRequest("/admin/whatsapp/reconnect", { method: "POST" });
+  }
+
+  static async unlinkWhatsApp() {
+    return this.makeRequest("/admin/whatsapp/unlink", { method: "POST" });
+  }
+
+  static async saveWhatsAppRecipients(recipients) {
+    return this.makeRequest("/admin/whatsapp/recipients", { method: "PUT", body: JSON.stringify({ recipients }) });
+  }
+
+  static async testWhatsAppAlert() {
+    return this.makeRequest("/admin/whatsapp/test", { method: "POST" });
+  }
+
+  // Home and about page photos (admin)
+  static async updateSiteImage(slot, formData) {
+    return this.makeRequest(`/admin/site-images/${slot}`, { method: "PUT", body: formData });
+  }
+
+  static async resetSiteImage(slot) {
+    return this.makeRequest(`/admin/site-images/${slot}`, { method: "DELETE" });
+  }
+
   // Product review API methods
   static async getProductReviews(productId, { page = 1, limit = 10 } = {}) {
     return this.makeRequest(`/products/${productId}/reviews?page=${page}&limit=${limit}`);

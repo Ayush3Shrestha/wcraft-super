@@ -103,7 +103,7 @@ function buildFields(body, uploaded, existing, used) {
   return { fields };
 }
 
-const authorName = (body) => String(body.authorName || "").trim() || "Welcome Craft";
+const authorName = (body) => String(body.authorName || "").trim() || "Welcome Craft Center";
 
 const validationResponse = (res, error) =>
   res.status(400).json({
