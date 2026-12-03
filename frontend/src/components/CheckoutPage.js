@@ -291,7 +291,13 @@ const CheckoutPage = () => {
                     placeholder="Your full name"
                   />
                 </Field>
-                <Field id="checkout-phone" label="Phone number" error={validationErrors.phone} icon={Phone}>
+                <Field
+                  id="checkout-phone"
+                  label="Phone number"
+                  error={validationErrors.phone}
+                  icon={Phone}
+                  hint="If this number uses WhatsApp, we'll send your order confirmation there too."
+                >
                   <input
                     id="checkout-phone"
                     type="tel"

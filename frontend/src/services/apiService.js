@@ -263,6 +263,68 @@ class ApiService {
     return this.makeRequest(`/announcements/${id}`, { method: "DELETE" });
   }
 
+  // Admin account
+  static async changeAdminPassword(currentPassword, newPassword) {
+    return this.makeRequest("/admin/password", { method: "PUT", body: JSON.stringify({ currentPassword, newPassword }) });
+  }
+
+  // WhatsApp order bot (admin)
+  static async getWhatsAppStatus() {
+    return this.makeRequest("/admin/whatsapp");
+  }
+
+  static async reconnectWhatsApp() {
+    return this.makeRequest("/admin/whatsapp/reconnect", { method: "POST" });
+  }
+
+  static async unlinkWhatsApp() {
+    return this.makeRequest("/admin/whatsapp/unlink", { method: "POST" });
+  }
+
+  static async saveWhatsAppRecipients(recipients) {
+    return this.makeRequest("/admin/whatsapp/recipients", { method: "PUT", body: JSON.stringify({ recipients }) });
+  }
+
+  static async testWhatsAppAlert() {
+    return this.makeRequest("/admin/whatsapp/test", { method: "POST" });
+  }
+
+  // Home and about page photos (admin)
+  static async updateSiteImage(slot, formData) {
+    return this.makeRequest(`/admin/site-images/${slot}`, { method: "PUT", body: formData });
+  }
+
+  static async resetSiteImage(slot) {
+    return this.makeRequest(`/admin/site-images/${slot}`, { method: "DELETE" });
+  }
+
+  // Product review API methods
+  static async getProductReviews(productId, { page = 1, limit = 10 } = {}) {
+    return this.makeRequest(`/products/${productId}/reviews?page=${page}&limit=${limit}`);
+  }
+
+  static async createProductReview(productId, review) {
+    return this.makeRequest(`/products/${productId}/reviews`, { method: "POST", body: JSON.stringify(review) });
+  }
+
+  static async getAdminReviews(filters = {}) {
+    const params = new URLSearchParams();
+    Object.entries(filters).forEach(([k, v]) => v !== "" && v != null && params.append(k, v));
+    return this.makeRequest(`/admin/reviews?${params}`);
+  }
+
+  static async createAdminReview(review) {
+    return this.makeRequest("/admin/reviews", { method: "POST", body: JSON.stringify(review) });
+  }
+
+  static async updateAdminReview(id, changes) {
+    return this.makeRequest(`/admin/reviews/${id}`, { method: "PATCH", body: JSON.stringify(changes) });
+  }
+
+  static async deleteAdminReview(id) {
+    return this.makeRequest(`/admin/reviews/${id}`, { method: "DELETE" });
+  }
+
   // Testimonial API methods
   static async getTestimonials() {
     return this.makeRequest("/testimonials");

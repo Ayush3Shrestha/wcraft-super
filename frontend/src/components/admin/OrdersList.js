@@ -46,6 +46,20 @@ function EmailProblem({ status }) {
   )
 }
 
+// How the customer's WhatsApp confirmation went (details on hover)
+function WhatsAppNote({ status }) {
+  const s = status?.customer
+  if (!s) return null
+  const sent = s === "sent"
+  const label = sent ? "WhatsApp sent" : s.startsWith("waiting") ? "WhatsApp waiting" : s === "no WhatsApp on this number" ? "No WhatsApp" : s.startsWith("failed") ? "WhatsApp failed" : null
+  if (!label) return null
+  return (
+    <div className={`mt-1 text-xs ${sent ? "text-green-700" : s.startsWith("failed") ? "text-amber-700" : "text-gray-500"}`} title={`Customer WhatsApp: ${s}`}>
+      {label}
+    </div>
+  )
+}
+
 const STATUS_STYLES = Object.fromEntries(ORDER_STATUSES.map((s) => [s.value, s.className]))
 
 export default function OrdersList() {
@@ -165,6 +179,7 @@ export default function OrdersList() {
                 <div className="font-medium text-gray-900">{o.customerName}</div>
                 <div className="text-xs text-gray-500">{o.customerPhone}</div>
                 <EmailProblem status={o.emailStatus} />
+                <WhatsAppNote status={o.whatsappStatus} />
               </td>
               <td className="px-4 py-3">
                 <div className="text-gray-900">{o.product?.title || <span className="text-red-600">Product deleted</span>}</div>

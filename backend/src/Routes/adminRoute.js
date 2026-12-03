@@ -3,6 +3,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Admin = require("../Model/adminModel");
 const authMiddleware = require("../Middleware/authMiddleware");
+const rateLimit = require("../Middleware/rateLimit");
 const router = express.Router();
 
 // Admin login
@@ -142,6 +143,63 @@ router.post("/admin/init", async (req, res) => {
   } catch (error) {
     console.error("Admin initialization error:", error);
     res.status(500).json({ message: "Error initializing admin", error: error.message });
+  }
+});
+
+// Few tries at the current password, so it can't be guessed through this form
+const passwordLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: "Too many password change attempts. Please wait 15 minutes and try again.",
+});
+
+const MIN_PASSWORD_LENGTH = 10;
+
+// Change the signed-in admin's password. Signs out every other device and
+// returns a fresh token so this session carries on.
+router.put("/admin/password", authMiddleware, passwordLimit, async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: "Enter your current password and a new one" });
+    }
+
+    const admin = await Admin.findById(req.user.id);
+    if (!admin) return res.status(404).json({ message: "Admin not found" });
+
+    if (!(await bcrypt.compare(String(currentPassword), admin.passwordHash))) {
+      return res.status(400).json({ message: "Your current password isn't right", field: "currentPassword" });
+    }
+
+    const next = String(newPassword);
+    const problem =
+      next.length < MIN_PASSWORD_LENGTH
+        ? `Use at least ${MIN_PASSWORD_LENGTH} characters`
+        : next.length > 128
+        ? "Use at most 128 characters"
+        : next === String(currentPassword)
+        ? "The new password must be different from the current one"
+        : next.toLowerCase().includes(admin.username.toLowerCase())
+        ? "Don't use your username in the password"
+        : /^(.)\1+$/.test(next) || /^(admin|password|welcome)/i.test(next)
+        ? "That password is too easy to guess"
+        : null;
+    if (problem) return res.status(400).json({ message: problem, field: "newPassword" });
+
+    admin.passwordHash = await bcrypt.hash(next, await bcrypt.genSalt(12));
+    admin.passwordChangedAt = new Date();
+    await admin.save();
+
+    const token = jwt.sign(
+      { user: { id: admin._id, username: admin.username, isAdmin: true } },
+      process.env.JWT_SECRET,
+      { expiresIn: process.env.JWT_EXPIRES_IN || "8h" }
+    );
+    console.log(`🔐 Admin "${admin.username}" changed their password; other sessions are signed out`);
+    res.status(200).json({ message: "Password changed. Other devices have been signed out.", token });
+  } catch (error) {
+    console.error("Change password error:", error);
+    res.status(500).json({ message: "Couldn't change the password", error: error.message });
   }
 });
 

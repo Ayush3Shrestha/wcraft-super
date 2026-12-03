@@ -140,7 +140,7 @@ export default function BlogForm() {
 
   const [loaded, setLoaded] = useState(!isEdit)
   const [loadError, setLoadError] = useState("")
-  const [values, setValues] = useState({ title: "", topic: "", excerpt: "", authorName: "Welcome Craft", published: false, isFeatured: false })
+  const [values, setValues] = useState({ title: "", topic: "", excerpt: "", authorName: "Welcome Craft Center", published: false, isFeatured: false })
   const [cover, setCover] = useState(null)
   const [blocks, setBlocks] = useState(() => [textBlock()])
   const [topics, setTopics] = useState([])
@@ -174,7 +174,7 @@ export default function BlogForm() {
           title: post.title || "",
           topic: post.topic || "",
           excerpt: post.excerpt || "",
-          authorName: post.author?.name || "Welcome Craft",
+          authorName: post.author?.name || "Welcome Craft Center",
           published: post.status === "published",
           isFeatured: post.isFeatured === true,
         })
@@ -364,7 +364,7 @@ export default function BlogForm() {
                 >
                   <div className="mb-3 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-2 text-sm font-medium text-gray-700">
-                      {isText ? <Type className="h-4 w-4 text-blue-600" /> : <ImagePlus className="h-4 w-4 text-purple-600" />}
+                      {isText ? <Type className="h-4 w-4 text-primary" /> : <ImagePlus className="h-4 w-4 text-amber-700" />}
                       {index + 1}. {isText ? "Text" : "Image"}
                     </span>
                     <div className="flex gap-1">

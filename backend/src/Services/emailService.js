@@ -15,13 +15,13 @@ const nodemailer = require("nodemailer");
  * Settings (.env):
  *   SMTP_HOST, SMTP_PORT (587 or 465), SMTP_SECURE (true for 465),
  *   SMTP_USER, SMTP_PASS
- *   EMAIL_FROM   e.g. "Welcome Craft <orders@welcomecraft.com>" (defaults to SMTP_USER)
+ *   EMAIL_FROM   e.g. "Welcome Craft Center <orders@welcomecraft.com>" (defaults to SMTP_USER)
  *   ADMIN_EMAIL  where new orders go; several addresses can be comma-separated
  *   SHOP_URL     optional, the shop's address for links in emails
  * Without SMTP_HOST, emails are skipped and a note is logged.
  */
 
-const SHOP_NAME = "Welcome Craft";
+const SHOP_NAME = "Welcome Craft Center";
 const RETRIES = 2;
 
 const env = (name) => (process.env[name] || "").trim();
@@ -333,4 +333,20 @@ async function verifyEmailSetup() {
 // Whether order emails can be sent at all
 const emailEnabled = () => Boolean(env("SMTP_HOST"));
 
-module.exports = { emailEnabled, sendOrderEmails, verifyEmailSetup, buildSummary, adminEmail, customerEmail, isEmail };
+/**
+ * A short plain-text note to the shop (ADMIN_EMAIL), e.g. that the WhatsApp
+ * bot needs attention. Returns whether it was sent; never throws.
+ */
+async function sendShopNotice(subject, text) {
+  const to = adminRecipients();
+  if (!emailEnabled() || !to.length) return false;
+  try {
+    await sendWithRetry({ from: fromAddress(), to: to.join(", "), subject: `${SHOP_NAME}: ${subject}`, text });
+    return true;
+  } catch (err) {
+    console.error(`✉️  Couldn't email the shop ("${subject}"): ${err.message}`);
+    return false;
+  }
+}
+
+module.exports = { emailEnabled, sendOrderEmails, verifyEmailSetup, buildSummary, adminEmail, customerEmail, isEmail, sendShopNotice };

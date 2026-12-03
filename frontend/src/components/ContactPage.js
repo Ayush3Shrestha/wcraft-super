@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { storeJsonLd, useSeo } from "../lib/seo";
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Clock, MessageCircle, Send, CheckCircle, Navigation, Plus, Tag, User } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, Share2, CheckCircle, Navigation, Plus, Tag, User } from "lucide-react";
 import { SHOP, whatsappLink } from "../lib/shopInfo";
 import WeChatButton from "./shop/WeChatContact";
+import SocialLinks from "./shop/SocialLinks";
 import "../styles/home.css";
 import "../styles/info.css";
 
@@ -17,15 +18,51 @@ const TOPICS = [
   "Wholesale or bulk order",
 ];
 
-// Answers based on how the shop works (see the product, cart and checkout pages)
+// Questions customers ask, followed by how ordering and pricing work on the site
 const FAQS = [
+  {
+    q: "What products does Welcome Craft Center offer?",
+    a: "We specialize in premium handmade statues and traditional Silver Choecha, crafted with exceptional skill and care.",
+  },
+  {
+    q: "How many years of experience do you have?",
+    a: "We proudly carry forward three generations of traditional craftsmanship and expertise.",
+  },
+  {
+    q: "Do you offer international shipping?",
+    a: "Yes! We export our products to Bhutan, Australia, the USA, Canada, and many other countries worldwide.",
+  },
+  {
+    q: "Are your products handmade?",
+    a: "Yes! Our products are carefully handcrafted by skilled artisans, preserving traditional techniques and artistic excellence.",
+  },
+  {
+    q: "Do you offer reasonable prices?",
+    a: "Absolutely! As the manufacturers of our own products, we offer premium quality and fine craftsmanship at reasonable rates.",
+  },
+  {
+    q: "Can I place bulk or wholesale orders?",
+    a: "Absolutely! We welcome both B2B (Business-to-Business) and B2C (Business-to-Consumer) orders. Whether you are a wholesaler, retailer, or individual customer, we are ready to serve you with the best quality and competitive prices.",
+  },
+  {
+    q: "Can I request customized designs?",
+    a: "Yes! We are happy to discuss custom designs based on your preferences and requirements. For custom silver pieces you can also choose the weight, size and design right on the product page, which shows the production time too.",
+  },
+  {
+    q: "How can I place an order?",
+    a: "Simply contact us through our website, phone, or social media. Our team will be happy to assist you. You can also add pieces to your cart and place the order here; we then contact you to confirm it.",
+  },
+  {
+    q: "Do you guarantee product quality?",
+    a: "Quality is our priority. Every product is crafted with care and attention to detail to meet our quality standards.",
+  },
+  {
+    q: "Why should I choose Welcome Craft Center?",
+    a: "Three generations of experience, authentic craftsmanship, premium quality, reasonable prices, and trusted international service make us your ideal choice.",
+  },
   {
     q: "How are silver prices worked out?",
     a: "Silver pieces are priced per tola: the day's silver rate plus a making charge, multiplied by the weight in tola. The rate is shown on every silver product, and the final price is confirmed with you before you pay.",
-  },
-  {
-    q: "Can I order a custom piece?",
-    a: "Yes. Custom silver pieces let you choose the weight, size and design on the product page. The production time is shown there too. You can change the details from your cart until you place the order.",
   },
   {
     q: "How do I pay?",
@@ -39,6 +76,12 @@ const FAQS = [
     a: "Oxidized, color, half gold and full gold. Full gold pieces are either electroplated or fire gold plated. Each product shows its finish; ask us if you'd like a piece in a different finish.",
   },
 ];
+
+// The FAQ for search engines, so answers can show in search results
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: FAQS.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
 
 const EMPTY = { name: "", contact: "", topic: TOPICS[0], message: "" };
 
@@ -61,9 +104,9 @@ function InfoCard({ Icon, title, children }) {
 const ContactPage = () => {
   useSeo({
     title: "Contact & Visit the Shop",
-    description: `Visit Welcome Craft on ${SHOP.addressLines.join(", ")}, or contact us about statues, custom silver orders and delivery. Open ${SHOP.hours}.`,
+    description: `Visit Welcome Craft Center on ${SHOP.addressLines.join(", ")}, or contact us about statues, custom silver orders and delivery. Open ${SHOP.hours}.`,
     path: "/contact",
-    jsonLd: storeJsonLd(),
+    jsonLd: [storeJsonLd(), faqJsonLd],
   });
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
@@ -87,7 +130,7 @@ const ContactPage = () => {
   };
 
   const composed = () =>
-    `Hello Welcome Craft,\n\nTopic: ${form.topic}\n\n${form.message.trim()}\n\n— ${form.name.trim()} (${form.contact.trim()})`;
+    `Hello Welcome Craft Center,\n\nTopic: ${form.topic}\n\n${form.message.trim()}\n\n— ${form.name.trim()} (${form.contact.trim()})`;
 
   // Messages go out through WhatsApp (preferred) or the visitor's email app
   const handleSubmit = (e) => {
@@ -124,48 +167,64 @@ const ContactPage = () => {
       </section>
 
       <div className="container mx-auto px-4 sm:px-6 py-12 lg:py-16">
-        <div className="grid lg:grid-cols-5 gap-8 items-start">
+        <div className="grid lg:grid-cols-5 gap-8 items-start lg:items-stretch">
           {/* Details */}
-          <div className="lg:col-span-2 space-y-4">
+          {/* On wide screens the cards spread to the height of the form beside them */}
+          <div className="lg:col-span-2 flex flex-col gap-4 lg:justify-between">
             <InfoCard Icon={MapPin} title="Visit our shop">
               {SHOP.addressLines.map((line) => (
                 <p key={line}>{line}</p>
               ))}
-              <a href={SHOP.mapsUrl} target="_blank" rel="noopener noreferrer" className="wc-info-link inline-flex items-center gap-1 pt-1">
+              <p className="inline-flex items-center gap-1.5 pt-1">
+                <Clock size={13} aria-hidden="true" /> {SHOP.hours}
+              </p>
+              <a href={SHOP.mapsUrl} target="_blank" rel="noopener noreferrer" className="wc-info-link flex items-center gap-1 pt-1">
                 <Navigation size={13} /> Get directions
               </a>
             </InfoCard>
 
-            <InfoCard Icon={Clock} title="Opening hours">
-              <p>{SHOP.hours}</p>
+            {/* Phone, WhatsApp and WeChat together, one row each */}
+            {(SHOP.phone || SHOP.whatsapp || SHOP.wechat.id) && (
+              <InfoCard Icon={Phone} title="Call or message us">
+                <dl className="wc-contact-rows">
+                  {SHOP.phone && (
+                    <div>
+                      <dt>Call</dt>
+                      <dd>
+                        <a href={SHOP.phoneHref} className="wc-info-link">
+                          {SHOP.phone}
+                        </a>
+                      </dd>
+                    </div>
+                  )}
+                  {SHOP.whatsapp && (
+                    <div>
+                      <dt>WhatsApp</dt>
+                      <dd>
+                        <a href={whatsappLink()} target="_blank" rel="noreferrer" className="wc-info-link">
+                          {SHOP.whatsapp.startsWith("977") ? `+977 ${SHOP.whatsapp.slice(3)}` : `+${SHOP.whatsapp}`}
+                        </a>
+                        <span className="wc-contact-note">Photos or questions welcome</span>
+                      </dd>
+                    </div>
+                  )}
+                  {SHOP.wechat.id && (
+                    <div>
+                      <dt>WeChat</dt>
+                      <dd>
+                        <WeChatButton className="wc-info-link">{SHOP.wechat.display}</WeChatButton>
+                        <span className="wc-contact-note">Tap for how to add us</span>
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              </InfoCard>
+            )}
+
+            <InfoCard Icon={Share2} title="Follow us">
+              <p className="mb-3">New pieces, workshop photos and offers.</p>
+              <SocialLinks />
             </InfoCard>
-
-            {SHOP.phone && (
-              <InfoCard Icon={Phone} title="Call us">
-                <a href={SHOP.phoneHref} className="wc-info-link">
-                  {SHOP.phone}
-                </a>
-              </InfoCard>
-            )}
-
-            {SHOP.whatsapp && (
-              <InfoCard Icon={MessageCircle} title="WhatsApp">
-                <a href={whatsappLink()} target="_blank" rel="noreferrer" className="wc-info-link">
-                  +{SHOP.whatsapp}
-                </a>
-                <p>Send us photos or questions.</p>
-              </InfoCard>
-            )}
-
-            {SHOP.wechat.id && (
-              <InfoCard Icon={MessageCircle} title="WeChat">
-                <p className="font-semibold" style={{ color: "var(--wc-ink)" }}>
-                  {SHOP.wechat.display}
-                </p>
-                <p>Search for this number in WeChat to add us.</p>
-                <WeChatButton className="wc-info-link pt-1">How to add us</WeChatButton>
-              </InfoCard>
-            )}
 
             {SHOP.email && (
               <InfoCard Icon={Mail} title="Email">
@@ -295,7 +354,7 @@ const ContactPage = () => {
           <div className="text-center mb-8">
             <span className="wc-eyebrow">Good to know</span>
             <h2 className="text-3xl sm:text-4xl mt-2">
-              Common <span className="wc-accent">questions</span>
+              Frequently Asked <span className="wc-accent">Questions</span>
             </h2>
           </div>
           <div className="space-y-3">

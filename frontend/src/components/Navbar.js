@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import ApiService from "../services/apiService";
 import { SHOP } from "../lib/shopInfo";
 import CurrencySwitcher from "./shop/CurrencySwitcher";
+import SocialLinks from "./shop/SocialLinks";
 import AnnouncementTicker from "./shop/AnnouncementTicker";
 import logo from "../logo.jpg";
 import "../styles/layout.css";
@@ -23,7 +24,7 @@ function Brand({ compact = false }) {
         <img src={logo} alt="" className="w-full h-full object-cover" />
       </span>
       <span className="flex flex-col">
-        <span className="wc-brand-name whitespace-nowrap">Welcome Craft</span>
+        <span className="wc-brand-name whitespace-nowrap">Welcome Craft Center</span>
         {!compact && <span className="wc-brand-tag mt-1 hidden sm:block whitespace-nowrap">Buddhist Handicrafts · Patan</span>}
       </span>
     </Link>
@@ -257,6 +258,7 @@ export default function Navbar() {
                   {SHOP.phone}
                 </a>
               )}
+              <SocialLinks className="mt-4" />
             </div>
           </div>
         </div>

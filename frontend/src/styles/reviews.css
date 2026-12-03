@@ -1,0 +1,259 @@
+/* ---------- Stars ---------- */
+.wc-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  vertical-align: middle;
+}
+.wc-star {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.wc-star-empty {
+  color: rgba(67, 10, 18, 0.22);
+}
+.wc-star-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: #d99a00;
+}
+.wc-star-fill svg {
+  fill: currentColor;
+}
+/* On dark product cards the empty stars need to be lighter */
+.wc-on-dark .wc-star-empty,
+.wc-product-card:not(.wc-light) .wc-star-empty {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Star picker */
+.wc-star-input {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+/* Colours go on the icon: panel labels force their own text colour */
+.wc-star-input label {
+  cursor: pointer;
+  padding: 0.1rem;
+  border-radius: 4px;
+  line-height: 0;
+  transition: transform 0.12s ease;
+}
+.wc-star-input label svg {
+  color: rgba(67, 10, 18, 0.3);
+  transition: color 0.12s ease;
+}
+.wc-star-input label.wc-on svg {
+  color: #d99a00;
+  fill: currentColor;
+}
+.wc-star-input label:hover {
+  transform: scale(1.12);
+}
+.wc-star-input label:focus-within {
+  outline: 2px solid var(--wc-maroon);
+  outline-offset: 1px;
+}
+.wc-star-word {
+  margin-left: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--wc-maroon);
+}
+
+/* Rating next to the product title and on cards */
+.wc-rating-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--wc-ink-muted);
+}
+.wc-rating-link:hover {
+  color: var(--wc-maroon);
+  text-decoration: underline;
+}
+.wc-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: -0.4rem 0 0.6rem;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+/* ---------- Reviews section ---------- */
+.wc-review-summary {
+  display: grid;
+  gap: 1.1rem;
+}
+.wc-review-score {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.wc-review-average {
+  font-family: var(--wc-font-serif, Georgia, serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--wc-maroon);
+}
+.wc-review-total {
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--wc-ink-muted);
+}
+.wc-review-bars {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+}
+.wc-review-bars li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr 1.8rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wc-review-bars li > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--wc-ink-muted);
+}
+.wc-review-bar {
+  height: 0.45rem;
+  border-radius: 9999px;
+  background-color: rgba(67, 10, 18, 0.1);
+  overflow: hidden;
+}
+.wc-review-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background-color: #d99a00;
+}
+.wc-review-bar-count {
+  text-align: right;
+  color: var(--wc-ink-muted);
+}
+
+.wc-review-form {
+  display: grid;
+  gap: 1rem;
+}
+.wc-review-textarea {
+  height: auto;
+  min-height: 6.5rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+.wc-review-words {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  text-align: right;
+  color: var(--wc-ink-muted);
+}
+.wc-review-words.wc-over {
+  color: var(--wc-crimson);
+  font-weight: 700;
+}
+.wc-optional {
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--wc-ink-muted);
+}
+
+.wc-review {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--wc-line);
+  border-radius: 8px;
+  background-color: var(--wc-paper);
+}
+.wc-review.wc-featured {
+  border-color: rgba(217, 154, 0, 0.55);
+  box-shadow: inset 3px 0 0 #d99a00;
+}
+.wc-review-avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  font-weight: 800;
+  color: var(--wc-marigold);
+  background-color: var(--wc-maroon);
+}
+.wc-review-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wc-review-date {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--wc-ink-muted);
+}
+.wc-review-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7a5600;
+  background-color: rgba(217, 154, 0, 0.16);
+}
+.wc-review-comment {
+  margin-top: 0.75rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+/* No reviews yet: message and form side by side in one card */
+.wc-review-empty {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .wc-review-empty {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    padding: 2rem 2.25rem;
+  }
+  .wc-review-empty-intro {
+    padding-right: 2rem;
+    border-right: 1px solid var(--wc-line);
+  }
+}
+.wc-review-empty-intro {
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .wc-review-empty-intro {
+    text-align: left;
+  }
+}
+.wc-review-empty-intro .wc-stars {
+  margin-bottom: 0.9rem;
+}
+.wc-review-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}

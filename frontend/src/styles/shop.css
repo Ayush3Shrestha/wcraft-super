@@ -181,6 +181,7 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   opacity: 0.8;
+  white-space: pre-line;
 }
 /* "Rs. 3,675 + Rs. 450" needs the card's full width: the link goes under it */
 .wc-product-card .wc-per-tola {
@@ -255,22 +256,86 @@
 }
 
 
-/* List layout: photo on the left from the sm breakpoint */
+/* List layout: photo on the left, details on the right, on every screen */
+.wc-product-card.wc-row {
+  flex-direction: row;
+}
+.wc-product-card.wc-row .wc-product-photo {
+  width: 8.5rem;
+  flex-shrink: 0;
+  aspect-ratio: auto;
+  min-height: 8.5rem;
+}
+.wc-product-card.wc-row .wc-product-photo > a {
+  display: block;
+  height: 100%;
+}
 @media (min-width: 640px) {
-  .wc-product-card.wc-row {
-    flex-direction: row;
-  }
-
   .wc-product-card.wc-row .wc-product-photo {
     width: 13rem;
-    height: 13rem;
-    flex-shrink: 0;
-    aspect-ratio: auto;
+    min-height: 13rem;
   }
+}
 
-  .wc-product-card.wc-row .wc-product-photo > a {
-    display: block;
-    height: 100%;
+/* Phones: product list (two-column grid and rows) in a compact size */
+@media (max-width: 639px) {
+  .wc-product-grid .wc-product-card .wc-product-body,
+  .wc-product-list .wc-product-card .wc-product-body {
+    padding: 0.7rem 0.75rem 0.8rem;
+  }
+  .wc-product-grid .wc-product-card .wc-product-title,
+  .wc-product-list .wc-product-card .wc-product-title {
+    font-size: 0.92rem;
+    margin-bottom: 0.4rem;
+  }
+  .wc-product-grid .wc-product-card .wc-product-meta,
+  .wc-product-list .wc-product-card .wc-product-meta {
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+  .wc-product-grid .wc-product-card .wc-product-price,
+  .wc-product-list .wc-product-card .wc-product-price {
+    font-size: 0.92rem;
+  }
+  .wc-product-grid .wc-product-card .wc-price-suffix,
+  .wc-product-list .wc-product-card .wc-price-suffix {
+    font-size: 0.58rem;
+  }
+  .wc-product-grid .wc-product-card .wc-card-rating,
+  .wc-product-list .wc-product-card .wc-card-rating {
+    margin: -0.2rem 0 0.4rem;
+    font-size: 0.66rem;
+  }
+  .wc-product-grid .wc-product-card .wc-icon-btn,
+  .wc-product-list .wc-product-card .wc-icon-btn {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+  .wc-product-grid .wc-product-card .wc-icon-btn svg,
+  .wc-product-list .wc-product-card .wc-icon-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+  .wc-product-grid .wc-product-card .wc-tag,
+  .wc-product-list .wc-product-card .wc-tag {
+    top: 0.4rem;
+    left: 0.4rem;
+    padding: 0.18rem 0.45rem;
+    font-size: 0.5rem;
+  }
+  /* Two narrow columns: no room for the "Details" link (the card links anyway) */
+  .wc-product-grid .wc-product-card .wc-product-link {
+    display: none;
+  }
+  /* Rows: short description stays to one line, button made smaller */
+  .wc-product-list .wc-product-card .wc-product-desc {
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+    -webkit-line-clamp: 1;
+  }
+  .wc-product-list .wc-product-card .wc-btn-sm {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.6rem;
   }
 }
 

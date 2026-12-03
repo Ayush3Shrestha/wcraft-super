@@ -1,0 +1,187 @@
+/*
+ * Admin panel in the shop's palette (maroon, gold, cream; Plus Jakarta Sans
+ * and Playfair Display). Everything here only applies while an admin page is
+ * open: App.js puts the "wc-admin" class on <body> for /admin routes, so menus
+ * and dialogs that render outside the page (portals) are themed too.
+ *
+ * Status colours keep their meaning: green = done/success, red = errors and
+ * deleting, amber = warnings; the order status badges stay as they are.
+ */
+
+body.wc-admin {
+  /* shadcn/ui theme (HSL without hsl()), used by buttons, inputs, menus... */
+  --background: 38 50% 97%; /* ivory */
+  --foreground: 9 29% 13%; /* ink */
+  --card: 40 60% 99%;
+  --card-foreground: 9 29% 13%;
+  --popover: 40 60% 99%;
+  --popover-foreground: 9 29% 13%;
+  --primary: 352 74% 15%; /* maroon */
+  --primary-foreground: 45 92% 66%; /* marigold */
+  --secondary: 37 33% 92%; /* stone */
+  --secondary-foreground: 352 74% 15%;
+  --muted: 37 33% 92%;
+  --muted-foreground: 19 13% 37%; /* ink muted */
+  --accent: 38 56% 88%; /* cream */
+  --accent-foreground: 352 74% 15%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 25 25% 86%;
+  --input: 25 22% 80%;
+  --ring: 351 83% 29%; /* crimson */
+
+  /* Older variables the dashboard, login and .btn buttons still use */
+  --dark-gray: var(--wc-ink);
+  --stone-gray: var(--wc-ink-muted);
+  --saffron: var(--wc-maroon);
+  --deep-saffron: var(--wc-maroon-soft);
+  --golden: var(--wc-gold-deep);
+  --deep-golden: #5c4800;
+  --maroon: var(--wc-maroon);
+  --cream: var(--wc-ivory);
+
+  font-family: var(--wc-font-sans);
+  color: var(--wc-ink);
+  background-color: var(--wc-ivory);
+}
+
+/* Page titles in the shop's heading font */
+body.wc-admin h1 {
+  font-family: var(--wc-font-serif);
+  font-weight: 600;
+  color: var(--wc-maroon);
+  letter-spacing: 0;
+}
+
+/* ---------- Neutral greys -> cream, stone and ink ---------- */
+body.wc-admin .bg-white {
+  background-color: #fffdf9;
+}
+body.wc-admin .bg-gray-50,
+body.wc-admin .hover\:bg-gray-50:hover {
+  background-color: var(--wc-ivory);
+}
+body.wc-admin .bg-gray-100,
+body.wc-admin .hover\:bg-gray-100:hover {
+  background-color: var(--wc-stone);
+}
+body.wc-admin .bg-gray-200 {
+  background-color: var(--wc-cream-light);
+}
+body.wc-admin .text-gray-900,
+body.wc-admin .text-gray-800,
+body.wc-admin .text-slate-800,
+body.wc-admin .hover\:text-gray-900:hover {
+  color: var(--wc-ink);
+}
+body.wc-admin .text-gray-700 {
+  color: #4a3833;
+}
+body.wc-admin .text-gray-600,
+body.wc-admin .hover\:text-gray-600:hover {
+  color: var(--wc-ink-muted);
+}
+body.wc-admin .text-gray-500 {
+  color: #85736a;
+}
+body.wc-admin .text-gray-400,
+body.wc-admin .text-gray-300 {
+  color: #a8978e;
+}
+body.wc-admin .border-gray-100 {
+  border-color: rgba(67, 10, 18, 0.07);
+}
+body.wc-admin .border-gray-200,
+body.wc-admin .divide-gray-200 > * + *,
+body.wc-admin .divide-gray-100 > * + * {
+  border-color: rgba(67, 10, 18, 0.12);
+}
+body.wc-admin .border-gray-300 {
+  border-color: rgba(67, 10, 18, 0.2);
+}
+/* Table headers */
+body.wc-admin thead.bg-gray-50 {
+  background-color: var(--wc-stone);
+}
+body.wc-admin thead th {
+  color: var(--wc-maroon);
+}
+
+/* Soft page backgrounds (slate gradients) -> ivory/stone */
+body.wc-admin .from-slate-50 {
+  --tw-gradient-from: var(--wc-ivory) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(250 247 242 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+body.wc-admin .to-slate-100 {
+  --tw-gradient-to: var(--wc-stone) var(--tw-gradient-to-position);
+}
+
+/* ---------- Links and info notes (were blue) ---------- */
+body.wc-admin .text-blue-600,
+body.wc-admin .text-blue-700,
+body.wc-admin .hover\:text-blue-600:hover {
+  color: var(--wc-crimson);
+}
+body.wc-admin .bg-blue-50 {
+  background-color: rgba(248, 208, 88, 0.18);
+}
+body.wc-admin .bg-blue-50.text-blue-800,
+body.wc-admin .bg-blue-50 .text-blue-800 {
+  color: var(--wc-maroon);
+}
+body.wc-admin .border-blue-400 {
+  border-color: var(--wc-gold);
+}
+body.wc-admin .ring-blue-500,
+body.wc-admin .focus-visible\:outline-blue-600:focus-visible {
+  --tw-ring-color: var(--wc-crimson);
+  outline-color: var(--wc-crimson);
+}
+
+/* Form controls that aren't shadcn components */
+body.wc-admin select,
+body.wc-admin input[type="checkbox"],
+body.wc-admin input[type="radio"] {
+  accent-color: var(--wc-maroon);
+}
+body.wc-admin select:focus,
+body.wc-admin input:focus-visible,
+body.wc-admin textarea:focus-visible {
+  outline-color: var(--wc-crimson);
+}
+
+/* Older .btn buttons: maroon with gold text, like the shop's main buttons */
+body.wc-admin .btn-primary,
+body.wc-admin .btn-primary:hover {
+  color: var(--wc-marigold);
+}
+
+/* ---------- Admin pieces ---------- */
+.wc-admin-header {
+  background-color: var(--wc-nav);
+  border-bottom: 1px solid var(--wc-line);
+}
+/* Round icon badge on dashboard cards */
+.wc-admin-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--wc-maroon);
+  color: var(--wc-marigold);
+  flex-shrink: 0;
+}
+.wc-admin-icon.wc-soft {
+  background-color: rgba(248, 208, 88, 0.3);
+  color: var(--wc-gold-deep);
+}
+.wc-admin-link {
+  color: var(--wc-crimson);
+  font-weight: 600;
+}
+.wc-admin-link:hover {
+  text-decoration: underline;
+}

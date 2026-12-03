@@ -4,6 +4,7 @@ import { Minus, RefreshCw, TrendingDown, TrendingUp } from "lucide-react"
 import { Button } from "../ui/button"
 import ApiService from "../../services/apiService"
 import { Alert, EmptyRow, LoadingRow, PageHeader, Pagination, Table, formatRs } from "./adminUi"
+import PriceCharts from "./PriceChart"
 
 const PAGE_SIZE = 20
 
@@ -123,6 +124,8 @@ export default function PriceHistory() {
           </Button>
         }
       />
+
+      <PriceCharts refreshKey={refreshKey} />
 
       <div className="mb-4 inline-flex rounded-lg bg-gray-100 p-1" role="group" aria-label="Metal">
         {METALS.map((m) => (

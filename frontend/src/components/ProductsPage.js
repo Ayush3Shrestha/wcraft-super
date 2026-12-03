@@ -461,14 +461,14 @@ const ProductsPage = () => {
             </div>
 
             {loading ? (
-              <div className={viewMode === "grid" ? "grid sm:grid-cols-2 xl:grid-cols-3 gap-6" : "space-y-4"} aria-hidden="true">
+              <div className={viewMode === "grid" ? "wc-product-grid grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6" : "wc-product-list space-y-3 sm:space-y-4"} aria-hidden="true">
                 {Array.from({ length: 6 }).map((_, i) => (
-                  <div key={i} className="wc-skeleton" style={{ height: viewMode === "grid" ? "26rem" : "13rem" }} />
+                  <div key={i} className={`wc-skeleton ${viewMode === "grid" ? "h-72 sm:h-[26rem]" : "h-36 sm:h-52"}`} />
                 ))}
               </div>
             ) : products.length > 0 ? (
               <>
-                <div className={viewMode === "grid" ? "grid sm:grid-cols-2 xl:grid-cols-3 gap-6" : "space-y-4"}>
+                <div className={viewMode === "grid" ? "wc-product-grid grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6" : "wc-product-list space-y-3 sm:space-y-4"}>
                   {products.map((product, index) => (
                     <ProductTile
                       key={product._id}

@@ -8,9 +8,9 @@ import LivePriceCard from "./shop/LivePriceCard";
 import ProductTile from "./shop/ProductTile";
 import CardSlider from "./shop/CardSlider";
 import Testimonials from "./shop/Testimonials";
+import { useSiteImages } from "../lib/siteImages";
 import "../styles/home.css";
 
-const HERO_IMAGE = `${process.env.PUBLIC_URL}/images/hero-tara.webp`;
 
 const MATERIAL_ICONS = { gold: Gem, silver: Sparkles, bronze: Flame, copper: Flame };
 
@@ -29,7 +29,14 @@ const HIGHLIGHTS = [
   },
 ];
 
+// One collage photo; empty until the page knows which photo the admin chose
+const Photo = ({ image, className }) => (
+  <div className={`wc-photo ${className}`}>{image.src && <img src={image.src} alt={image.alt} />}</div>
+);
+
 const HomePage = () => {
+  const photo = useSiteImages();
+  const heroBackground = photo("home-hero-background").src;
   const navigate = useNavigate();
   const [featuredProducts, setFeaturedProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -89,21 +96,19 @@ const HomePage = () => {
   return (
     <div className="wc-page wc-home min-h-screen">
       {/* Hero */}
-      <section className="wc-hero px-4 sm:px-6 py-16 lg:py-24 overflow-hidden" style={{ backgroundImage: `url(${HERO_IMAGE})` }}>
+      <section className="wc-hero px-4 sm:px-6 py-16 lg:py-24 overflow-hidden" style={heroBackground ? { backgroundImage: `url(${heroBackground})` } : undefined}>
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <div className="space-y-5">
                 <span className="wc-eyebrow">
-                  <span aria-hidden="true">🕉</span> Handcrafted in Patan · Lalitpur
+                  <span aria-hidden="true">🕉</span> Handcrafted in Patan · Delivering worldwide
                 </span>
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl leading-tight">
-                  Sacred Forms <span className="wc-accent">Cast for Eternity</span>
+                  Three Generations of Trusted Craftsmanship,{" "}
+                  <span className="wc-accent block mt-2 text-2xl sm:text-3xl lg:text-4xl">Preserving Tradition</span>
                 </h1>
-                <p className="text-base sm:text-lg leading-relaxed max-w-xl">
-                  Buddhist statues and ornaments in silver, gold finishes, copper and bronze — handcrafted by artisans in Patan, with silver
-                  priced on the day's rate.
-                </p>
+                <p className="text-base sm:text-lg leading-relaxed max-w-xl">Your trusted destination for the finest handmade statues &amp; silver choecha.</p>
               </div>
 
               {(silverPrice || goldPrice) && (
@@ -127,17 +132,11 @@ const HomePage = () => {
             <div className="hidden sm:block">
               <div className="grid grid-cols-2 gap-4 max-w-lg lg:ml-auto">
                 <div className="space-y-4">
-                  <div className="wc-photo h-56">
-                    <img src="/images/guru.jpg" alt="Gold finished statue of Guru Rinpoche" />
-                  </div>
-                  <div className="wc-photo h-44">
-                    <img src="/images/bajra.jpg" alt="Hand-finished deity statue" />
-                  </div>
+                  <Photo image={photo("home-hero-1")} className="h-56" />
+                  <Photo image={photo("home-hero-2")} className="h-44" />
                 </div>
                 <div className="mt-10">
-                  <div className="wc-photo h-[26rem]">
-                    <img src="/images/Buddha1.jpg" alt="Seated Buddha statue" />
-                  </div>
+                  <Photo image={photo("home-hero-3")} className="h-[26rem]" />
                 </div>
               </div>
             </div>
@@ -250,7 +249,7 @@ const HomePage = () => {
       {/* Highlights */}
       <section className="wc-dark wc-on-dark px-4 sm:px-6 py-16 lg:py-20">
         <div className="container mx-auto">
-          <span className="wc-eyebrow">Why Welcome Craft</span>
+          <span className="wc-eyebrow">Why Welcome Craft Center</span>
           <h2 className="text-3xl sm:text-4xl mt-2 mb-10">
             Made with <span className="wc-accent">Devotion</span>
           </h2>
@@ -266,6 +265,16 @@ const HomePage = () => {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Slogan */}
+      <section
+        className="px-4 sm:px-6 py-14 lg:py-16 text-center"
+        style={{ backgroundColor: "var(--wc-cream-light)", borderBottom: "1px solid var(--wc-line)" }}
+      >
+        <p className="container mx-auto text-2xl sm:text-3xl leading-snug" style={{ fontFamily: "var(--wc-font-serif)", color: "var(--wc-ink)" }}>
+          One Commitment to Quality. <span className="wc-accent">A World of Fine Craftsmanship.</span>
+        </p>
       </section>
 
       <Testimonials />

@@ -11,7 +11,10 @@ export const CURRENCIES = {
   NPR: { code: "NPR", name: "Nepali rupee" },
   CNY: { code: "CNY", name: "Chinese yuan" },
   INR: { code: "INR", name: "Indian rupee" },
+  BTN: { code: "BTN", name: "Bhutanese ngultrum" },
 };
+// Symbols browsers don't know: they'd show the code ("BTN 12,345")
+const LOCAL_SYMBOLS = { BTN: "Nu." };
 export const BASE_CURRENCY = "NPR";
 const DEFAULT_CURRENCY = (process.env.REACT_APP_DEFAULT_CURRENCY || "USD").toUpperCase();
 const STORAGE_KEY = "wc_currency";
@@ -97,8 +100,9 @@ function formatter(code, decimals) {
   return formatters[key];
 }
 
-// Rupees are shown whole; dollars and yuan keep cents on small amounts
-const decimalsFor = (code, value) => (code === "NPR" || code === "INR" || Math.abs(value) >= 1000 ? 0 : 2);
+// Rupees and ngultrum are shown whole; dollars and yuan keep cents on small amounts
+const WHOLE = ["NPR", "INR", "BTN"];
+const decimalsFor = (code, value) => (WHOLE.includes(code) || Math.abs(value) >= 1000 ? 0 : 2);
 
 export const formatNpr = (value) =>
   value == null || Number.isNaN(Number(value)) ? "—" : `Rs. ${Math.round(Number(value)).toLocaleString("en-US")}`;
@@ -109,12 +113,18 @@ export function formatMoney(npr, code = activeCurrency()) {
   if (code === BASE_CURRENCY) return formatNpr(npr);
   const value = convertFromNpr(npr, code);
   if (value == null) return formatNpr(npr);
-  return formatter(code, decimalsFor(code, value)).format(value);
+  const decimals = decimalsFor(code, value);
+  if (LOCAL_SYMBOLS[code]) {
+    const number = value.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    return value < 0 ? `-${LOCAL_SYMBOLS[code]} ${number.slice(1)}` : `${LOCAL_SYMBOLS[code]} ${number}`;
+  }
+  return formatter(code, decimals).format(value);
 }
 
 /** Symbol of the shown currency, e.g. "$" or "Rs." */
 export function currencySymbol(code = activeCurrency()) {
   if (code === BASE_CURRENCY) return "Rs.";
+  if (LOCAL_SYMBOLS[code]) return LOCAL_SYMBOLS[code];
   const part = formatter(code, 0)
     .formatToParts(0)
     .find((p) => p.type === "currency");

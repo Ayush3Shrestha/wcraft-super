@@ -10,6 +10,10 @@ const adminUserSchema = new mongoose.Schema({
   passwordHash: {
     type: String,
     required: true
+  },
+  // Logins issued before this are no longer accepted (set when the password changes)
+  passwordChangedAt: {
+    type: Date
   }
 }, { timestamps: true });
 

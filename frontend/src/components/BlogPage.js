@@ -80,7 +80,7 @@ export default function BlogPage() {
   useSeo({
     title: topic ? `${topic} | Blog` : "Blog: Stories from the Workshop",
     description: topic
-      ? `Stories about ${topic.toLowerCase()} from Welcome Craft, artisans of Buddhist statues in Patan, Nepal.`
+      ? `Stories about ${topic.toLowerCase()} from Welcome Craft Center, artisans of Buddhist statues in Patan, Nepal.`
       : "Stories from our workshop in Patan: how Buddhist statues are made, caring for silver, choosing a statue and the people behind the craft.",
     path: `/blog${topic ? `?topic=${encodeURIComponent(topic)}` : ""}${page > 1 ? `${topic ? "&" : "?"}page=${page}` : ""}`,
   });
@@ -132,7 +132,7 @@ export default function BlogPage() {
       <div id="wc-blog-list" className="container mx-auto px-4 sm:px-6 py-12 lg:py-16 wc-blog-wrap" style={{ scrollMarginTop: "6rem" }}>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="wc-eyebrow">The Welcome Craft journal</span>
+            <span className="wc-eyebrow">The Welcome Craft Center journal</span>
             <h2 className="text-3xl sm:text-4xl mt-2">
               Stories from the <span className="wc-accent">workshop</span>
             </h2>

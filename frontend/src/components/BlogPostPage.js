@@ -66,7 +66,7 @@ export default function BlogPostPage() {
             datePublished: post.publishedAt,
             dateModified: post.updatedAt || post.publishedAt,
             articleSection: post.topic,
-            author: { "@type": post.author?.kind === "user" ? "Person" : "Organization", name: post.author?.name || "Welcome Craft" },
+            author: { "@type": post.author?.kind === "user" ? "Person" : "Organization", name: post.author?.name || "Welcome Craft Center" },
             publisher: { "@id": `${SITE_URL}/#store` },
             mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
           },

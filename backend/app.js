@@ -21,6 +21,9 @@ const sitemap = require("./src/Routes/sitemapRoute");
 const customer = require("./src/Routes/customerRoute");
 const testimonial = require("./src/Routes/testimonialRoute");
 const announcement = require("./src/Routes/announcementRoute");
+const review = require("./src/Routes/reviewRoute");
+const siteImage = require("./src/Routes/siteImageRoute");
+const whatsapp = require("./src/Routes/whatsappRoute");
 const { ensureDefaultAnnouncements } = require("./src/Controller/announcementController");
 
 // Connect to database, then refresh silver/gold prices so a restart never
@@ -56,6 +59,9 @@ app.use("/api", blog);
 app.use("/api", customer);
 app.use("/api", testimonial);
 app.use("/api", announcement);
+app.use("/api", review);
+app.use("/api", siteImage);
+app.use("/api", whatsapp);
 
 // Sitemap for search engines, at /sitemap.xml and /api/sitemap.xml
 app.use(sitemap);
@@ -65,14 +71,14 @@ app.use("/api", sitemap);
 app.get("/health", (req, res) => {
   res.status(200).json({ 
     status: "OK", 
-    message: "Welcome-Craft API is running",
+    message: "Welcome Craft Center API is running",
     timestamp: new Date().toISOString() 
   });
 });
 
 // Root endpoint
 app.get("/", (req, res) => {
-  res.json({ message: "Welcome to Welcome-Craft API" });
+  res.json({ message: "Welcome to Welcome Craft Center API" });
 });
 
 const port = process.env.PORT || process.env.port || 8081;

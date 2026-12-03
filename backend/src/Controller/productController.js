@@ -1,6 +1,7 @@
 const Product = require("../Model/productModel");
 const { PRODUCT_MODELS } = require("../Model/productModel");
 const Category = require("../Model/categoryModel");
+const Review = require("../Model/reviewModel");
 const { PRODUCT_TYPE_BY_MATERIAL } = require("../Config/productTypes");
 const { getLatestSilverRate, withPricing } = require("../Services/pricingService");
 const { MAX_PRODUCT_IMAGES, toPublicPath, removeStoredImages } = require("../Middleware/uploadMiddleware");
@@ -438,6 +439,8 @@ exports.deleteProduct = async (req, res) => {
     }
 
     removeStoredImages(product.images);
+    // Its reviews have nothing left to belong to
+    await Review.deleteMany({ product: product._id });
     res.status(200).json({ message: "Product deleted successfully" });
   } catch (error) {
     res.status(500).json({ message: "Error deleting product", error: error.message });

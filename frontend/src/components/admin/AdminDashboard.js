@@ -170,8 +170,8 @@ const AdminDashboard = () => {
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
-                <span className="text-white font-bold text-lg">🕉</span>
+              <div className="wc-admin-icon" style={{ width: "2.5rem", height: "2.5rem" }}>
+                <span className="font-bold text-lg">🕉</span>
               </div>
               <div>
                 <h1 className="text-2xl font-display font-bold" style={{ color: 'var(--dark-gray)' }}>
@@ -192,14 +192,7 @@ const AdminDashboard = () => {
                 <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
                 Refresh
               </button>
-              
-              <button
-                onClick={() => navigate('/admin/settings')}
-                className="btn btn-secondary btn-sm"
-              >
-                <Settings size={16} />
-                Settings
-              </button>
+            
               
               <button
                 onClick={handleLogout}
@@ -243,13 +236,13 @@ const AdminDashboard = () => {
                     {dashboardData.stats.totalProducts}
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-                  <Package size={24} className="text-blue-600" />
+                <div className="wc-admin-icon">
+                  <Package size={22} />
                 </div>
               </div>
               <button
                 onClick={() => navigate('/admin/products')}
-                className="text-sm text-blue-600 hover:underline mt-2"
+                className="text-sm wc-admin-link mt-2"
               >
                 Manage Products
               </button>
@@ -268,13 +261,13 @@ const AdminDashboard = () => {
                     {dashboardData.stats.totalCategories}
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
-                  <BarChart3 size={24} className="text-green-600" />
+                <div className="wc-admin-icon wc-soft">
+                  <BarChart3 size={22} />
                 </div>
               </div>
               <button
                 onClick={() => navigate('/admin/categories')}
-                className="text-sm text-green-600 hover:underline mt-2"
+                className="text-sm wc-admin-link mt-2"
               >
                 Manage Categories
               </button>
@@ -293,13 +286,13 @@ const AdminDashboard = () => {
                     {dashboardData.stats.totalOrders}
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
-                  <ShoppingCart size={24} className="text-purple-600" />
+                <div className="wc-admin-icon">
+                  <ShoppingCart size={22} />
                 </div>
               </div>
               <button
                 onClick={() => navigate('/admin/orders')}
-                className="text-sm text-purple-600 hover:underline mt-2"
+                className="text-sm wc-admin-link mt-2"
               >
                 View Orders
               </button>
@@ -318,13 +311,13 @@ const AdminDashboard = () => {
                     {dashboardData.stats.pendingOrders}
                   </p>
                 </div>
-                <div className="w-12 h-12 rounded-full bg-yellow-100 flex items-center justify-center">
-                  <Users size={24} className="text-yellow-600" />
+                <div className="wc-admin-icon wc-soft">
+                  <Users size={22} />
                 </div>
               </div>
               <button
                 onClick={() => navigate('/admin/customers')}
-                className="text-sm text-yellow-600 hover:underline mt-2"
+                className="text-sm wc-admin-link mt-2"
               >
                 Manage Customers
               </button>
@@ -537,10 +530,16 @@ const AdminDashboard = () => {
               Create Blog Post
             </button>
             <button
-              onClick={() => navigate('/admin/announcements/new')}
+              onClick={() => navigate('/admin/announcements/')}
               className="btn btn-secondary"
             >
               Create Announcement
+            </button>
+            <button
+              onClick={() => navigate('/admin/reviews/')}
+              className="btn btn-secondary"
+            >
+              Create Review
             </button>
           </div>
         </div>

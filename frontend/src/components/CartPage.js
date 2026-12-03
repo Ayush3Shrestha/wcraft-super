@@ -517,7 +517,7 @@ const CartPage = () => {
 
             <div className="wc-panel">
               <h2 className="wc-panel-title mb-3">
-                <ShieldCheck size={14} /> Buying from Welcome Craft
+                <ShieldCheck size={14} /> Buying from Welcome Craft Center
               </h2>
               <ul className="wc-guarantee space-y-2">
                 <li>

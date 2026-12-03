@@ -268,8 +268,8 @@ export default function OrderForm() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-10">
           <div className="flex justify-center mb-4">
-            <div className="p-3 bg-purple-100 rounded-full">
-              <ShoppingCart className="h-8 w-8 text-purple-600" />
+            <div className="wc-admin-icon" style={{ width: "3.5rem", height: "3.5rem" }}>
+              <ShoppingCart className="h-7 w-7" />
             </div>
           </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-2">{isEdit ? "Edit Order" : "Create Order"}</h1>

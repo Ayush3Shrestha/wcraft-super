@@ -55,6 +55,10 @@ const productSchema = new mongoose.Schema(
     isFeatured: { type: Boolean, default: false, index: true },
     // Show "Price on request" instead of a price (not for custom silver)
     priceOnRequest: { type: Boolean, default: false },
+
+    // Summary of published reviews, kept up to date by Model/reviewModel.js
+    ratingAverage: { type: Number, min: 0, max: 5, default: 0 },
+    ratingCount: { type: Number, min: 0, default: 0 },
   },
   {
     timestamps: true,
