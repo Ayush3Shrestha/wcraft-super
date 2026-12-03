@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { storeJsonLd, useSeo } from "../lib/seo";
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle, Navigation, Plus, Tag, User } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Send, Share2, CheckCircle, Navigation, Plus, Tag, User } from "lucide-react";
 import { SHOP, whatsappLink } from "../lib/shopInfo";
 import WeChatButton from "./shop/WeChatContact";
+import SocialLinks from "./shop/SocialLinks";
 import "../styles/home.css";
 import "../styles/info.css";
 
@@ -219,6 +220,11 @@ const ContactPage = () => {
                 </dl>
               </InfoCard>
             )}
+
+            <InfoCard Icon={Share2} title="Follow us">
+              <p className="mb-3">New pieces, workshop photos and offers.</p>
+              <SocialLinks />
+            </InfoCard>
 
             {SHOP.email && (
               <InfoCard Icon={Mail} title="Email">

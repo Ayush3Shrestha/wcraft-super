@@ -475,3 +475,44 @@
   box-shadow: none;
   overflow: visible;
 }
+
+/* Social media icons (components/shop/SocialLinks.js) */
+.wc-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.wc-social-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  border: 1px solid rgba(67, 10, 18, 0.25);
+  color: var(--wc-maroon);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+a.wc-social-icon:hover,
+.wc-page a.wc-social-icon:hover {
+  background-color: var(--wc-maroon);
+  color: var(--wc-marigold);
+}
+a.wc-social-icon:focus-visible {
+  outline: 2px solid var(--wc-crimson);
+  outline-offset: 2px;
+}
+/* No address yet: shown, but quieter and not clickable */
+.wc-social-icon.wc-soon {
+  opacity: 0.55;
+  cursor: default;
+}
+.wc-social-dark .wc-social-icon {
+  border-color: rgba(248, 208, 88, 0.4);
+  color: var(--wc-marigold);
+}
+.wc-social-dark a.wc-social-icon:hover {
+  background-color: var(--wc-marigold);
+  color: var(--wc-maroon);
+}

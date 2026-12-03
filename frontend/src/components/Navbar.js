@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import ApiService from "../services/apiService";
 import { SHOP } from "../lib/shopInfo";
 import CurrencySwitcher from "./shop/CurrencySwitcher";
+import SocialLinks from "./shop/SocialLinks";
 import AnnouncementTicker from "./shop/AnnouncementTicker";
 import logo from "../logo.jpg";
 import "../styles/layout.css";
@@ -257,6 +258,7 @@ export default function Navbar() {
                   {SHOP.phone}
                 </a>
               )}
+              <SocialLinks className="mt-4" />
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { SHOP } from "./shopInfo";
+import { SOCIAL_LINKS } from "../content/socialLinks";
 import { imageUrl } from "./productDisplay";
 
 // Page titles, descriptions, social cards and structured data for search
@@ -145,7 +146,8 @@ export function storeJsonLd() {
       closes: "19:00",
     },
     currenciesAccepted: "NPR",
-    sameAs: Object.values(SHOP.social).filter(Boolean),
+    // The shop's profiles that have an address (content/socialLinks.js)
+    sameAs: SOCIAL_LINKS.map((s) => s.url).filter(Boolean),
   };
 }
 

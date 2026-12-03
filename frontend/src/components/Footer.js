@@ -1,18 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Phone, Clock, Mail, ArrowUp, Navigation, MessageCircle } from "lucide-react";
-import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import ApiService from "../services/apiService";
 import { SHOP, whatsappLink } from "../lib/shopInfo";
 import WeChatButton from "./shop/WeChatContact";
+import SocialLinks from "./shop/SocialLinks";
 import logo from "../logo.jpg";
 import "../styles/layout.css";
 
-const SOCIAL_ICONS = [
-  { key: "facebook", label: "Facebook", Icon: FaFacebookF },
-  { key: "instagram", label: "Instagram", Icon: FaInstagram },
-  { key: "tiktok", label: "TikTok", Icon: FaTiktok },
-];
 
 
 const HELP_LINKS = [
@@ -41,7 +36,6 @@ export default function Footer() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const social = SOCIAL_ICONS.filter(({ key }) => SHOP.social[key]);
   const chat = whatsappLink("Hello Welcome Craft Center!");
 
   return (
@@ -99,15 +93,12 @@ export default function Footer() {
               <WeChatButton className="wc-btn wc-btn-ghost wc-btn-sm" />
             </div>
 
-            {social.length > 0 && (
-              <div className="flex gap-3">
-                {social.map(({ key, label, Icon }) => (
-                  <a key={key} href={SHOP.social[key]} target="_blank" rel="noopener noreferrer" aria-label={label} className="wc-footer-social">
-                    <Icon />
-                  </a>
-                ))}
-              </div>
-            )}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] mb-3" style={{ color: "var(--wc-marigold)" }}>
+                Follow us
+              </p>
+              <SocialLinks tone="dark" />
+            </div>
           </div>
 
           {/* Link columns */}
