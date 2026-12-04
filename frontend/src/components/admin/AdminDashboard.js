@@ -10,7 +10,6 @@ import {
   DollarSign,
   RefreshCw,
   LogOut,
-  Settings,
   Eye,
   AlertCircle
 } from 'lucide-react';

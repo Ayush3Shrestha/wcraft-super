@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Clock, MessageCircle, Package, Shield, Phone, ArrowRight, Navigation, History, Gem, Hammer, Coins, Globe, Quote } from "lucide-react";
 import { SHOP, whatsappLink } from "../lib/shopInfo";
 import { useSiteImages } from "../lib/siteImages";
+import PhotoShowcase from "./shop/PhotoShowcase";
 import "../styles/home.css";
 import "../styles/info.css";
 
@@ -116,10 +117,6 @@ const SectionHeading = ({ eyebrow, title, accent, text, center = true }) => (
   </div>
 );
 
-// One collage photo; empty until the page knows which photo the admin chose
-const Photo = ({ image, className }) => (
-  <div className={`wc-photo ${className}`}>{image.src && <img src={image.src} alt={image.alt} />}</div>
-);
 
 const AboutUsPage = () => {
   const photo = useSiteImages();
@@ -178,15 +175,8 @@ const AboutUsPage = () => {
             </dl>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-              <Photo image={photo("about-story-1")} className="h-56" />
-              <Photo image={photo("about-story-2")} className="h-40" />
-            </div>
-            <div className="mt-8">
-              <Photo image={photo("about-story-3")} className="h-72" />
-            </div>
-          </div>
+          {/* Featured photos (Admin → Page Photos) */}
+          <PhotoShowcase images={[photo("about-story-3"), photo("about-story-1"), photo("about-story-2")]} tone="light" className="mx-auto" />
         </div>
       </section>
 

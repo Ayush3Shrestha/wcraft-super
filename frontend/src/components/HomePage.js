@@ -9,6 +9,7 @@ import ProductTile from "./shop/ProductTile";
 import CardSlider from "./shop/CardSlider";
 import Testimonials from "./shop/Testimonials";
 import { useSiteImages } from "../lib/siteImages";
+import PhotoShowcase from "./shop/PhotoShowcase";
 import "../styles/home.css";
 
 
@@ -29,10 +30,6 @@ const HIGHLIGHTS = [
   },
 ];
 
-// One collage photo; empty until the page knows which photo the admin chose
-const Photo = ({ image, className }) => (
-  <div className={`wc-photo ${className}`}>{image.src && <img src={image.src} alt={image.alt} />}</div>
-);
 
 const HomePage = () => {
   const photo = useSiteImages();
@@ -128,17 +125,9 @@ const HomePage = () => {
               </div>
             </div>
 
-            {/* Photo collage */}
+            {/* Featured photos (Admin → Page Photos) */}
             <div className="hidden sm:block">
-              <div className="grid grid-cols-2 gap-4 max-w-lg lg:ml-auto">
-                <div className="space-y-4">
-                  <Photo image={photo("home-hero-1")} className="h-56" />
-                  <Photo image={photo("home-hero-2")} className="h-44" />
-                </div>
-                <div className="mt-10">
-                  <Photo image={photo("home-hero-3")} className="h-[26rem]" />
-                </div>
-              </div>
+              <PhotoShowcase images={[photo("home-hero-3"), photo("home-hero-1"), photo("home-hero-2")]} tone="dark" className="mx-auto lg:mr-0" />
             </div>
           </div>
         </div>
