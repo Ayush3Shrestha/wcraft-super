@@ -19,6 +19,7 @@ const isAdminRequest = (req) => {
     return false;
   }
 };
+exports.isAdminRequest = isAdminRequest;
 
 // Create Order
 exports.createOrder = async (req, res) => {

@@ -35,6 +35,13 @@ connectDB().then(() => {
 
 // Middleware
 app.disable("x-powered-by");
+// Behind a reverse proxy (nginx in production), set TRUST_PROXY to the number
+// of proxies in front of the app so req.ip is the visitor's address and the
+// per-IP rate limits work. Leave it unset when the app is reached directly.
+if (process.env.TRUST_PROXY) {
+  const hops = Number(process.env.TRUST_PROXY);
+  app.set("trust proxy", Number.isInteger(hops) ? hops : process.env.TRUST_PROXY);
+}
 // Only the shop's own sites may call the API from a browser (CORS_ORIGINS /
 // SITE_URL; any localhost port in development)
 app.use(cors(corsOptions));

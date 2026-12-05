@@ -6,8 +6,15 @@ const authMiddleware = require("../Middleware/authMiddleware");
 const rateLimit = require("../Middleware/rateLimit");
 const router = express.Router();
 
+// A handful of login tries per visitor, so passwords can't be guessed in bulk
+const loginLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: "Too many login attempts. Please wait 15 minutes and try again.",
+});
+
 // Admin login
-router.post("/admin/login", async (req, res) => {
+router.post("/admin/login", loginLimit, async (req, res) => {
   try {
     const { username, password } = req.body;
 
@@ -119,9 +126,13 @@ router.post("/admin/init", async (req, res) => {
       return res.status(400).json({ message: "Admin already exists. Use /admin/login to authenticate." });
     }
 
-    // Create default admin using environment variables
+    // Create the first admin from environment variables. There is no default
+    // password: without a strong ADMIN_PASSWORD nothing is created.
     const defaultUsername = process.env.ADMIN_USERNAME || "admin";
-    const defaultPassword = process.env.ADMIN_PASSWORD || "admin123";
+    const defaultPassword = process.env.ADMIN_PASSWORD || "";
+    if (defaultPassword.length < 12) {
+      return res.status(500).json({ message: "Set ADMIN_PASSWORD (at least 12 characters) in the server's .env first" });
+    }
 
     console.log("Creating default admin with username:", defaultUsername);
 

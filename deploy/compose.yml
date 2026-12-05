@@ -1,0 +1,84 @@
+# Production stack: Cloudflare tunnel -> nginx (web) -> Node API.
+# No container publishes a port; visitors arrive only through the tunnel.
+#
+#   docker compose -f deploy/compose.yml up -d --build
+#
+# Secrets live outside the repo, in $WCRAFT_SECRETS (default /srv/wcraft/secrets):
+#   backend.env  the API's settings (see backend/.env.example)
+#   tunnel.env   TUNNEL_TOKEN=... from Cloudflare Zero Trust
+# The shop's public settings for the browser are in deploy/frontend.env.
+
+name: wcraft
+
+x-hardening: &hardening
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "3" }
+
+services:
+  api:
+    <<: *hardening
+    build: ../backend
+    image: wcraft-api:latest
+    init: true
+    env_file: ${WCRAFT_SECRETS:-/srv/wcraft/secrets}/backend.env
+    environment:
+      # Fixed here so the env file can't leave them out
+      NODE_ENV: production
+      PORT: "8081"
+      TRUST_PROXY: "1"
+    volumes:
+      - uploads:/app/uploads
+    tmpfs:
+      - /tmp:size=64m
+    networks: [app]
+    mem_limit: 1g
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+  web:
+    <<: *hardening
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+    image: wcraft-web:latest
+    volumes:
+      - uploads:/srv/uploads:ro
+    tmpfs:
+      # nginx-unprivileged keeps its pid file and temp files here
+      - /tmp:size=32m
+    networks: [app, edge]
+    mem_limit: 256m
+    pids_limit: 64
+    depends_on:
+      api:
+        condition: service_healthy
+
+  tunnel:
+    <<: *hardening
+    image: docker.io/cloudflare/cloudflared:2026.12.0
+    command: tunnel --no-autoupdate run
+    env_file: ${WCRAFT_SECRETS:-/srv/wcraft/secrets}/tunnel.env
+    networks: [edge]
+    mem_limit: 256m
+    pids_limit: 64
+    depends_on: [web]
+
+volumes:
+  uploads:
+
+networks:
+  # tunnel <-> web
+  edge:
+  # web <-> api. Not "internal": the API needs the internet (Atlas, SMTP,
+  # WhatsApp, price sites).
+  app:

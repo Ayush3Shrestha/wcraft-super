@@ -1,0 +1,19 @@
+# Stops containers from reaching the cloud metadata service (169.254.169.254),
+# so a bug in the app can't be used to read instance details or credentials.
+# DNS to that address stays allowed (it is Oracle Cloud's resolver).
+# Install: sudo install -m 755 deploy/vps/wcraft-docker-fw.sh /usr/local/sbin/
+#          sudo cp deploy/vps/wcraft-docker-fw.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable --now wcraft-docker-fw
+[Unit]
+Description=Block Docker containers from the link-local metadata service
+After=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/wcraft-docker-fw.sh start
+ExecStop=/usr/local/sbin/wcraft-docker-fw.sh stop
+
+[Install]
+WantedBy=multi-user.target docker.service
