@@ -1,13 +1,14 @@
 # Deploying Welcome Craft
 
 ```
-Visitor ─HTTPS─> Cloudflare ─tunnel─> web (nginx: React build, /uploads) ─> api (Node) ─> MongoDB Atlas
+Visitor ─HTTPS─> Cloudflare ─tunnel─> web (nginx: React build, /uploads) ─> api (Node) ─> MongoDB (Atlas, or on this server)
 ```
 
 Three containers, run by `deploy/compose.yml`:
 - **tunnel:** `cloudflared`. It connects out to Cloudflare, so the server opens no web ports.
 - **web:** nginx. It serves the React build and the uploaded images, and passes `/api`, `/sitemap.xml` and `/health` to the API. It also adds per-visitor rate limits and security headers, and blocks `/api/admin/init` from the web.
 - **api:** the Express server, running as a non-root user on a read-only filesystem. Uploads go to the `wcraft_uploads` volume.
+- **mongo** (optional, profile `localdb`): MongoDB on this server, for when you don't use Atlas. Only the API can reach it, over a network with no internet access. Its data is in the `wcraft_mongo-data` volume.
 
 ## One-time setup (Ubuntu VPS)
 
@@ -36,9 +37,13 @@ Three containers, run by `deploy/compose.yml`:
      `NODE_ENV`, `PORT` and `TRUST_PROXY` are fixed in `compose.yml`, so leave them out.
    - **`/srv/wcraft/secrets/tunnel.env`:** `TUNNEL_TOKEN=<token>`. Get the token from Cloudflare Zero Trust → Networks → Tunnels → Create tunnel → Docker. Then add public hostnames `<domain>` and `www.<domain>`, both with service `http://web:8080`.
    - **`/srv/wcraft/app/deploy/frontend.env`:** copy `deploy/frontend.env.example` and fill it in. It holds public values only.
+   - **MongoDB on this server instead of Atlas:**
+     - Put `COMPOSE_PROFILES=localdb` in `/srv/wcraft/app/deploy/.env`.
+     - Write `/srv/wcraft/secrets/mongo.env` from `deploy/mongo.env.example`, with passwords from `openssl rand -hex 24`.
+     - In `backend.env`, set `mongo_uri=mongodb://wcraft:<MONGO_APP_PASSWORD>@mongo:27017/Welcome_Craft?authSource=Welcome_Craft`.
 5. **Start the stack:** `cd /srv/wcraft/app && docker compose -f deploy/compose.yml up -d --build`.
    - The first start seeds the uploads volume with the images that are committed in `backend/uploads`.
-6. **Create the first admin.** This works only from inside the server.
+6. **Create the first admin.** This works only from inside the server. On an empty database, also add the four product categories: `docker compose -f deploy/compose.yml exec api node initializeCategories.js`.
    ```
    docker compose -f deploy/compose.yml exec api node -e "fetch('http://127.0.0.1:8081/api/admin/init',{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(r=>r.text()).then(console.log)"
    ```
@@ -73,10 +78,16 @@ All commands run from `/srv/wcraft/app`:
 | Restart the API | `docker compose -f deploy/compose.yml restart api` |
 | Back up now | `sudo systemctl start wcraft-backup && ls -lh /srv/wcraft/backups` |
 
-To restore the database from a backup:
+To restore the database from a backup, Atlas:
 
 ```
 docker run --rm -i --env-file /srv/wcraft/secrets/backend.env mongo:8 sh -c 'mongorestore --uri "$mongo_uri" --archive --gzip --drop' < /srv/wcraft/backups/db-YYYY-MM-DD.archive.gz
+```
+
+MongoDB on this server:
+
+```
+docker exec -i wcraft-mongo-1 sh -c 'mongorestore --uri "mongodb://$MONGO_INITDB_ROOT_USERNAME:$MONGO_INITDB_ROOT_PASSWORD@localhost:27017/?authSource=admin" --archive --gzip --drop' < /srv/wcraft/backups/db-YYYY-MM-DD.archive.gz
 ```
 
 Rebuild monthly, even without code changes, to pick up security patches in the base images.

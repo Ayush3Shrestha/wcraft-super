@@ -6,7 +6,12 @@
 # Secrets live outside the repo, in $WCRAFT_SECRETS (default /srv/wcraft/secrets):
 #   backend.env  the API's settings (see backend/.env.example)
 #   tunnel.env   TUNNEL_TOKEN=... from Cloudflare Zero Trust
+#   mongo.env    only with the "localdb" profile (MongoDB on this server)
 # The shop's public settings for the browser are in deploy/frontend.env.
+#
+# Database: MongoDB Atlas by default (mongo_uri in backend.env). To run MongoDB
+# on this server instead, put COMPOSE_PROFILES=localdb in deploy/.env; see
+# deploy/README.md.
 
 name: wcraft
 
@@ -35,9 +40,13 @@ services:
       - uploads:/app/uploads
     tmpfs:
       - /tmp:size=64m
-    networks: [app]
+    networks: [app, db]
     mem_limit: 1g
     pids_limit: 256
+    depends_on:
+      mongo:
+        condition: service_healthy
+        required: false   # only with the localdb profile
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
@@ -73,8 +82,38 @@ services:
     pids_limit: 64
     depends_on: [web]
 
+  # MongoDB on this server (profile "localdb"). Reachable only by the API, on
+  # a network with no internet access; its data is in the mongo-data volume.
+  mongo:
+    <<: *hardening
+    profiles: [localdb]
+    image: docker.io/library/mongo:8
+    # The image's mongodb user, so no root and no capabilities are needed
+    user: "999:999"
+    env_file:
+      - path: ${WCRAFT_SECRETS:-/srv/wcraft/secrets}/mongo.env
+        required: false
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+      # Creates the API's own user (readWrite on its database only) on first start
+      - ./mongo/init-app-user.js:/docker-entrypoint-initdb.d/init-app-user.js:ro
+    tmpfs:
+      - /tmp:size=64m
+    networks: [db]
+    mem_limit: 1g
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3
+
 volumes:
   uploads:
+  mongo-data:
+  mongo-config:
 
 networks:
   # tunnel <-> web
@@ -82,3 +121,6 @@ networks:
   # web <-> api. Not "internal": the API needs the internet (Atlas, SMTP,
   # WhatsApp, price sites).
   app:
+  # api <-> mongo, no internet access
+  db:
+    internal: true
