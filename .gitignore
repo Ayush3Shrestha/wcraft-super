@@ -37,3 +37,6 @@ frontend/yarn-error.log*
 
 # WhatsApp order bot login (it can send messages as the linked number)
 backend/.whatsapp-session*/
+
+# Production settings for the web build (copy of deploy/frontend.env.example)
+deploy/frontend.env

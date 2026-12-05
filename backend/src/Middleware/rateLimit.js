@@ -1,7 +1,8 @@
 // A small in-memory rate limit for public forms (one backend process).
-// Counts requests per visitor IP in a sliding window.
+// Counts requests per visitor IP in a sliding window. `skip(req)`, if given,
+// lets a request through without counting it (e.g. signed-in admins).
 
-function rateLimit({ windowMs, max, message }) {
+function rateLimit({ windowMs, max, message, skip }) {
   const hits = new Map(); // ip -> timestamps
 
   // Forget old entries now and then so the map doesn't grow forever
@@ -15,6 +16,7 @@ function rateLimit({ windowMs, max, message }) {
   }, windowMs).unref();
 
   return (req, res, next) => {
+    if (skip && skip(req)) return next();
     const ip = req.ip || req.socket?.remoteAddress || "unknown";
     const now = Date.now();
     const recent = (hits.get(ip) || []).filter((t) => t > now - windowMs);

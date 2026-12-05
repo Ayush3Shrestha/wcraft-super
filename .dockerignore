@@ -1,0 +1,9 @@
+# Build context of the web image (deploy/web.Dockerfile), which is the repo root.
+# The API image uses backend/ as its context and backend/.dockerignore.
+.git
+**/node_modules
+backend
+frontend/build
+frontend/.env
+frontend/.env.*
+**/npm-debug.log*
